@@ -92,7 +92,7 @@ const GUIDES = {
   apk: [
     {
       title: "Tải file APK",
-      text: "Vào trang web, chọn game, bấm nút <b>Tải APK</b>. Khi Chrome hỏi, bấm <b>Vẫn tải xuống</b>.",
+      text: "Vào trang web, chọn game, bấm nút <b>Tải APK</b> (bắt đầu với <b>Bản 1</b>). Khi Chrome hỏi, bấm <b>Vẫn tải xuống</b>.",
       screen: site("and", `${gameRow}
         <span class="pbtn" style="background:#ff7a59">Tải JAR</span>
         <span class="pbtn hl" style="background:#3ddc84;color:#0d1020">Tải APK · 25 MB</span>
@@ -127,6 +127,25 @@ const GUIDES = {
       tap: [87, 14],
     },
     {
+      title: "Chơi nhiều tài khoản: cài thêm bản 2–5",
+      text: "Game có <b>5 bản APK</b> khác nhau, cài được cùng lúc trên một máy. Muốn treo nhiều tài khoản, bạn tải và cài thêm <b>Bản 2, Bản 3…</b> giống hệt cách trên.",
+      screen: `${sb("and")}<div class="home">
+        <div class="app">${ico("G1", "#6a4bd8")}Bản 1</div><div class="app hl">${ico("G2", "#8a4bd8")}Bản 2</div>
+        <div class="app">${ico("G3", "#a04bd8")}Bản 3</div><div class="app">${ico("G4", "#b84bc0")}Bản 4</div><div class="app">${ico("G5", "#c84b98")}Bản 5</div></div>`,
+      tap: [37, 14],
+    },
+    {
+      title: "Cài Taskbar để chuyển game nhanh",
+      text: "Tải <b>Taskbar</b> ở mục <b>Công cụ cần có</b> trên trang và cài như APK thường. Mở Taskbar, bật <b>Bật Taskbar</b> và cấp quyền <b>hiển thị trên ứng dụng khác</b>. Thanh Taskbar sẽ nằm ở cạnh màn hình, bấm vào để chuyển qua lại giữa các bản game.",
+      screen: `${sb("and")}<div class="appbar">Taskbar</div><div class="body">
+        <div class="row hl"><div class="ttl">Bật Taskbar</div><div class="toggle"></div></div>
+        <div class="row"><div class="ttl">Hiển thị trên ứng dụng khác</div><div class="toggle"></div></div>
+        <div class="note">Gợi ý: trong cài đặt Taskbar, ghim 5 bản game để chuyển bằng 1 chạm.</div></div>
+        <div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:#222;display:flex;gap:6px;align-items:center;padding:0 8px">
+        ${ico("G1", "#6a4bd8")}${ico("G2", "#8a4bd8")}${ico("G3", "#a04bd8")}</div>`,
+      tap: [84, 18],
+    },
+    {
       title: "Máy đời cao bị lỗi? Cài Virtual Master",
       text: "Máy Android đời mới đôi khi báo <b>không tương thích</b> hoặc văng game cũ. Khi đó hãy vào CH Play cài <b>Virtual Master</b>, một máy ảo Android chạy ngay trên điện thoại.",
       screen: `${sb("and")}<div class="appbar">🔍 Virtual Master</div><div class="body">
@@ -137,7 +156,7 @@ const GUIDES = {
     },
     {
       title: "Tạo máy ảo Android 7.1.2",
-      text: "Mở Virtual Master, chọn tạo máy ảo với ROM <b>Android 7.1.2</b>, bấm tải về và <b>khởi động</b>. Lần đầu sẽ hơi lâu.",
+      text: "Tải Virtual Master ở mục <b>Công cụ cần có</b>. Mở app, chọn tạo máy ảo với ROM <b>Android 7.1.2</b>, bấm tải về và <b>khởi động</b>. Lần đầu sẽ hơi lâu.",
       screen: `${sb("and")}<div class="appbar">Chọn ROM</div><div class="body">
         <div class="row hl"><div><div class="ttl">Android 7.1.2</div><div class="sub">Khuyên dùng cho game cũ</div></div></div>
         <div class="row"><div><div class="ttl">Android 9</div><div class="sub">—</div></div></div>

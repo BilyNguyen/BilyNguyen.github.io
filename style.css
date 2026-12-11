@@ -122,3 +122,8 @@ details p{color:var(--muted);margin:10px 0 0}
   .steps{columns:1}
   nav a{margin-left:12px}
 }
+.multi{flex:1 1 100%}
+.multi-h{font-size:13px;font-weight:700;color:var(--apk);margin-bottom:6px}
+.multi-h small{color:var(--muted);font-weight:500}
+.multi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.multi-row .btn{padding:8px 2px;font-size:12.5px}

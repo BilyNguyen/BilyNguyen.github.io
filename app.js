@@ -19,9 +19,13 @@
           const thumb = g.image
             ? `<img class="thumb" src="${esc(g.image)}" alt="">`
             : `<div class="thumb">${esc(g.name.charAt(0).toUpperCase())}</div>`;
-          const btns = ["jar", "apk", "ipa"].filter((t) => g[t]).map((t) =>
-            `<a class="btn ${t}" href="${esc(g[t])}" rel="nofollow">${LABEL[t]}${g.size && g.size[t] ? `<small>${esc(g.size[t])}</small>` : ""}</a>`
-          ).join("");
+          const has = (t) => Array.isArray(g[t]) ? g[t].length : g[t];
+          const btns = ["jar", "apk", "ipa"].filter(has).map((t) => {
+            const small = g.size && g.size[t] ? `<small>${esc(g.size[t])}</small>` : "";
+            if (!Array.isArray(g[t])) return `<a class="btn ${t}" href="${esc(g[t])}" rel="nofollow">${LABEL[t]}${small}</a>`;
+            return `<div class="multi"><div class="multi-h">${LABEL[t]} ${small}</div><div class="multi-row">${
+              g[t].map((v) => `<a class="btn ${t}" href="${esc(v.url)}" rel="nofollow">${esc(v.label)}</a>`).join("")}</div></div>`;
+          }).join("");
           return `<article class="game"><div class="game-top">${thumb}<div><h3>${esc(g.name)}</h3>
             <div class="ver">${g.version ? "Phiên bản " + esc(g.version) : ""}</div></div></div>
             <p>${esc(g.desc || "")}</p><div class="dl">${btns}</div>
@@ -31,6 +35,13 @@
   }
   $("#search").addEventListener("input", (e) => renderGames(e.target.value));
   renderGames();
+
+  /* ---------- công cụ hỗ trợ ---------- */
+  if (typeof TOOLS !== "undefined" && TOOLS.length) {
+    $("#toolList").innerHTML = TOOLS.map((t) => `<article class="game"><div class="game-top">
+      <div class="thumb">${esc(t.name.charAt(0))}</div><div><h3>${esc(t.name)}</h3><div class="ver">${esc(t.os)}</div></div></div>
+      <p>${esc(t.desc)}</p>${t.url ? `<div class="dl"><a class="btn ${t.os === "iPhone" ? "ipa" : "apk"}" href="${esc(t.url)}" target="_blank" rel="noopener nofollow">${esc(t.button || "Mở")}</a></div>` : ""}</article>`).join("");
+  } else $("#tools").hidden = true;
 
   /* ---------- trình phát video hướng dẫn ---------- */
   let tab = "jar", idx = 0, playing = false, timer = null, t0 = 0, dur = 0, raf = null;
