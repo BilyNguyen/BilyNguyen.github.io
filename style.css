@@ -141,3 +141,10 @@ details p{color:var(--muted);margin:10px 0 0}
 .tg-step p b{color:var(--acc);font-size:inherit}
 .tg-more{margin:14px 0 0;font-weight:700}
 .hero .official{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:30px;background:rgba(61,220,132,.15);border:1px solid var(--apk);color:var(--apk);font-weight:700;font-size:15px}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.foot .social{justify-content:center;margin:10px 0 16px}
+.soc{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff;font-size:15px}
+.soc b{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px}
+.soc.zalo{background:#0068ff}.soc.zalo b{color:#0068ff}
+.soc.tiktok{background:#111;border:1px solid #333}.soc.tiktok b{color:#111;background:linear-gradient(135deg,#25f4ee,#fe2c55);color:#fff}
+.soc:hover{filter:brightness(1.12)}
