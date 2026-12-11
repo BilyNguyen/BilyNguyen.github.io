@@ -38,18 +38,18 @@ const GUIDES = {
     },
     {
       title: "iPhone – Bước 4: Chỉnh màn hình 480 x 800, màn hình dọc",
-      text: "Vào cài đặt của game trong app giả lập. Chọn độ phân giải cao nhất <b>480 x 800</b> và để <b>màn hình dọc</b>.",
+      text: "Vào cài đặt của game trong app giả lập. Chọn độ phân giải cao nhất <b>480 x 800</b>, để <b>màn hình dọc</b> và <b>tắt bàn phím ảo</b>.",
       screen: `${sb("ios")}<div class="appbar">Cài đặt game</div><div class="body">
         <div class="row hl"><div><div class="ttl">Độ phân giải</div><div class="sub">480 x 800 (cao nhất)</div></div></div>
         <div class="row"><div><div class="ttl">Hướng màn hình</div><div class="sub">Dọc</div></div></div>
+        <div class="row"><div class="ttl">Bàn phím ảo</div><div class="toggle off"></div></div>
         <span class="pbtn" style="background:#3a6df0">Lưu và chạy game</span></div>`,
       tap: [40, 18],
     },
     {
       title: "iPhone – Bước 5: Vào game và chơi",
-      text: "Bấm vào game để chạy. Dùng bàn phím ảo trên màn hình để điều khiển, phím <b>5</b> thường là nút chọn.",
-      screen: `<div class="gamescr"><div class="big">PVTK</div><div>480 x 800 · dọc</div>
-        <div class="keypad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>`,
+      text: "Bấm vào game để chạy và chơi trực tiếp bằng cách chạm vào màn hình. Nhớ để <b>tắt bàn phím ảo</b> cho màn hình rộng, dễ nhìn.",
+      screen: `<div class="gamescr"><div class="big">PVTK</div><div>480 x 800 · dọc</div></div>`,
       tap: [50, 64],
     },
     /* ---------- Android ---------- */
@@ -80,19 +80,18 @@ const GUIDES = {
     },
     {
       title: "Android – Bước 4: Chỉnh màn hình 480 x 800, màn hình dọc",
-      text: "Trong cài đặt game, chọn độ phân giải cao nhất <b>480 x 800</b>, để <b>màn hình dọc</b> và bật <b>bàn phím ảo</b>.",
+      text: "Trong cài đặt game, chọn độ phân giải cao nhất <b>480 x 800</b>, để <b>màn hình dọc</b> và <b>tắt bàn phím ảo</b>.",
       screen: `${sb("and")}<div class="appbar">Cài đặt game</div><div class="body">
         <div class="row hl"><div><div class="ttl">Độ phân giải</div><div class="sub">480 x 800 (cao nhất)</div></div></div>
         <div class="row"><div><div class="ttl">Hướng màn hình</div><div class="sub">Dọc</div></div></div>
-        <div class="row"><div class="ttl">Bàn phím ảo</div><div class="toggle"></div></div>
+        <div class="row"><div class="ttl">Bàn phím ảo</div><div class="toggle off"></div></div>
         <span class="pbtn" style="background:#e8711c">Chạy game</span></div>`,
       tap: [40, 18],
     },
     {
       title: "Android – Bước 5: Vào game và chơi",
       text: "Bấm vào game để chạy và bắt đầu chơi. Chúc bạn chơi vui!",
-      screen: `<div class="gamescr"><div class="big">PVTK</div><div>480 x 800 · dọc</div>
-        <div class="keypad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>`,
+      screen: `<div class="gamescr"><div class="big">PVTK</div><div>480 x 800 · dọc</div></div>`,
       tap: [50, 64],
     },
   ],
