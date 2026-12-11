@@ -159,3 +159,11 @@ details p{color:var(--muted);margin:10px 0 0}
 .qk:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .flinks{font-weight:700}
 @media (max-width:600px){.quick{grid-template-columns:1fr}}
+.logo span{white-space:nowrap}
+nav{display:flex;white-space:nowrap}
+@media (max-width:900px){
+  .top-in{height:auto;min-height:56px;flex-wrap:wrap;padding:8px 0;gap:4px}
+  nav{width:100%;overflow-x:auto;gap:0;padding-bottom:2px}
+  nav a{margin:0 16px 0 0;font-size:14px}
+  .logo{font-size:16px}
+}
