@@ -19,7 +19,11 @@
   .compare th{background:var(--card)}
   .toc{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
   .toc a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 14px;text-decoration:none;color:var(--text);font-weight:600}
-  code{background:#0a0d1a;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .copy{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;margin:2px 4px 2px 0}
+  .copy:hover{border-color:var(--acc)}
+  .apps{display:flex;flex-wrap:wrap;gap:6px}
+  .box.tip{border-color:#2f6b4a;background:#13261d}
+  code{word-break:break-all;background:#0a0d1a;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
 </style>
 </head>
 <body>
@@ -33,86 +37,125 @@
 <main class="wrap doc">
   <section>
     <h1>Hướng dẫn cài file IPA trên iPhone</h1>
-    <p>Có 3 cách. Chọn 1 cách phù hợp, rồi tải file IPA ở <a href="./#games">trang chính</a> bằng Safari (file nằm trong app <b>Tệp › Tải về</b>).</p>
+    <p>Có 3 cách. Chọn 1 cách phù hợp với máy của bạn. Cả 3 cách đều cài được 5 bản game <b>PVTK Speed</b> (mỗi bản đã có Bundle ID riêng, cài song song được).</p>
 
     <table class="compare">
-      <tr><th></th><th>SideStore</th><th>Zeus + chứng chỉ</th></tr>
-      <tr><td>Chi phí</td><td>Miễn phí</td><td>Trả phí chứng chỉ (bên bán)</td></tr>
-      <tr><td>Cần máy tính</td><td>Có (lần đầu)</td><td>Không</td></tr>
-      <tr><td>Thời hạn app</td><td>7 ngày, phải làm mới</td><td>Theo hạn chứng chỉ (thường ~1 năm)</td></tr>
-      <tr><td>Số app</td><td>Tối đa 3 app (gồm cả SideStore)</td><td>Không giới hạn — cài đủ 5 bản</td></tr>
-      <tr><td>Rủi ro</td><td>Thấp</td><td>Chứng chỉ có thể bị Apple thu hồi</td></tr>
+      <tr><th></th><th>1. iLoader X</th><th>2. Zeus</th><th>3. Chứng chỉ mua</th></tr>
+      <tr><td>Chi phí</td><td>Miễn phí</td><td>Miễn phí</td><td>Trả phí (bên bán)</td></tr>
+      <tr><td>iOS</td><td>17.4 trở lên</td><td>17 trở lên</td><td>Hầu hết</td></tr>
+      <tr><td>Cần máy tính</td><td>Không (iOS 27+)<br>Một lần (iOS 17.4–26)</td><td>Không (iOS 27+ hoặc cài từ Safari)<br>Một lần (iOS 26 trở xuống)</td><td>Không</td></tr>
+      <tr><td>Ký bằng</td><td>Apple ID của bạn</td><td>Apple ID của bạn, hoặc chứng chỉ của Zeus</td><td>Chứng chỉ đã mua</td></tr>
+      <tr><td>Thời hạn app</td><td>7 ngày, bấm làm mới</td><td>7 ngày, bấm làm mới</td><td>Theo chứng chỉ (~1 năm)</td></tr>
+      <tr><td>Cài đủ 5 bản</td><td>Có, chạy trong <b>LiveContainer</b></td><td>Có, chạy trong <b>zContainer</b></td><td>Có</td></tr>
     </table>
 
     <div class="toc">
-      <a href="#sidestore">1. SideStore</a>
+      <a href="#iloaderx">1. iLoader X</a>
       <a href="#zeus">2. Zeus</a>
       <a href="#chung-chi">3. Mua &amp; dùng chứng chỉ</a>
+      <a href="#link-ipa">🔗 Link IPA để dán</a>
     </div>
+
+    <div class="box warn"><b>Nên dùng Apple ID phụ</b> (tạo miễn phí), không dùng tài khoản chính có ảnh, danh bạ, thanh toán. iLoader X và Zeus là công cụ cộng đồng, không phải của Apple.</div>
+
+    <h3 id="link-ipa" style="scroll-margin-top:70px">🔗 Link file IPA (bấm để sao chép, rồi dán vào iLoader X hoặc Zeus)</h3>
+    <div id="ipaLinks" class="apps"></div>
   </section>
 
-  <!-- ================= SIDESTORE ================= -->
+  <!-- ================= ILOADER X ================= -->
   <section>
-    <h2 id="sidestore">1. SideStore (miễn phí)</h2>
-    <p>Trang chính thức: <a href="https://sidestore.io" target="_blank" rel="noopener">sidestore.io</a> · Tài liệu: <a href="https://docs.sidestore.io/docs/intro" target="_blank" rel="noopener">docs.sidestore.io</a></p>
+    <h2 id="iloaderx">1. iLoader X (miễn phí, cài ngay trên iPhone)</h2>
+    <p>iLoader X ký và cài IPA bằng Apple ID của bạn, ngay trên iPhone. Trang chính thức: <a href="https://iamgasgass.github.io/iLoaderX/" target="_blank" rel="noopener">iamgasgass.github.io/iLoaderX</a> · <a href="https://iamgasgass.github.io/iLoaderX/install.html" target="_blank" rel="noopener">Trang cài đặt</a> · <a href="https://iamgasgass.github.io/iLoaderX/help.html" target="_blank" rel="noopener">Trợ giúp</a></p>
 
     <h3>Chuẩn bị</h3>
     <ul>
-      <li>Máy tính Windows hoặc Mac, cáp nối iPhone.</li>
-      <li>Một <b>Apple ID</b> — nên dùng Apple ID phụ, không dùng tài khoản chính.</li>
-      <li>iPhone chạy iOS 15 trở lên (xem trang chính thức để biết iOS hỗ trợ mới nhất).</li>
+      <li>iPhone/iPad <b>iOS 17.4 trở lên</b>, có <b>Wi-Fi</b>.</li>
+      <li>Từ App Store, tải miễn phí: <b>WireGuard</b> và <b>a-Shell mini</b>.</li>
+      <li>Bật <b>Chế độ nhà phát triển</b>: Cài đặt › Quyền riêng tư &amp; Bảo mật › Chế độ nhà phát triển. Nếu chưa thấy mục này, nó sẽ hiện ra khi bắt đầu ghép đôi.</li>
+      <li><b>iOS 17.4 đến 26:</b> iPhone chưa tự ghép đôi được. Bạn cần tạo <b>file ghép đôi (pairing file)</b> một lần trên máy tính bằng jitterbugpair hoặc pymobiledevice3, rồi nhập vào iLoader X (Tools › Pairing). Từ iOS 26.4 dùng file ghép đôi dạng remote. Chỉ <b>iOS 27 trở lên</b> mới làm hết trên iPhone.</li>
     </ul>
 
-    <h3>Cài SideStore (làm 1 lần)</h3>
+    <h3>Cài iLoader X (làm 1 lần, iOS 27 trở lên)</h3>
     <ol>
-      <li>Trên iPhone, mở <b>App Store</b>, cài app <b>LocalDevVPN</b>.</li>
-      <li>Trên máy tính, tải <b>iloader</b> từ nguồn chính thức: <a href="https://iloader.app" target="_blank" rel="noopener">iloader.app</a> hoặc <a href="https://github.com/nab138/iloader" target="_blank" rel="noopener">github.com/nab138/iloader</a>.</li>
-      <li>Cắm cáp iPhone vào máy tính, bấm <b>Tin cậy</b> trên iPhone nếu được hỏi.</li>
-      <li>Mở iloader, đăng nhập Apple ID, chọn cài <b>SideStore</b>. iloader cũng tự tạo file ghép nối (pairing file) cho SideStore.</li>
-      <li>Trên iPhone: <b>Cài đặt › Cài đặt chung › Quản lý VPN &amp; thiết bị</b> › chọn Apple ID › <b>Tin cậy</b>.</li>
-      <li>iOS 16 trở lên: <b>Cài đặt › Quyền riêng tư &amp; Bảo mật › Chế độ nhà phát triển</b> › Bật › khởi động lại máy.</li>
+      <li>Mở <b>Safari trên iPhone</b>, vào <a href="https://iamgasgass.github.io/iLoaderX/install.html" target="_blank" rel="noopener">trang cài đặt iLoader X</a>, tích ô đồng ý điều khoản.</li>
+      <li><b>Bật Loopback:</b> trên trang đó tải file <code>Loopback.conf</code>. Mở <b>WireGuard</b> › bấm <b>+</b> › <b>Create from file or archive</b> › chọn <code>Loopback.conf</code> trong Tải về › bật <b>Loopback</b>.</li>
+      <li>Mở <b>a-Shell mini</b>, dán dòng lệnh dưới đây rồi bấm Return (nhớ đang bật Loopback):
+        <p><code id="cmdIlx">curl -fsSL https://raw.githubusercontent.com/iamgasgass/sibootX/main/ashell/install.sh | sh</code> <button class="copy" data-copy="cmdIlx">Sao chép</button></p>
+        Khi iOS hỏi quyền <b>mạng cục bộ</b>, bấm <b>Cho phép</b>.</li>
+      <li>Trang <b>siboot X</b> mở ra › bấm <b>Start pairing</b>. Mã ghép đôi hiện trong cửa sổ nổi (giữ a-Shell chạy).</li>
+      <li>Vào <b>Cài đặt › Quyền riêng tư &amp; Bảo mật › Chế độ nhà phát triển</b> › bấm <b>Pair with siboot X</b> › nhập mật mã máy và mã ghép đôi.</li>
+      <li>Quay lại a-Shell mini › bấm <b>Install iLoader X</b>. Chờ cài xong, <b>giữ a-Shell mở</b> trong lúc chạy.</li>
+      <li>Lần đầu: <b>Cài đặt › Cài đặt chung › VPN &amp; Quản lý thiết bị</b> › chọn Apple ID › <b>Tin cậy</b>. Mở <b>iLoader X</b>, đăng nhập <b>cùng Apple ID</b>.</li>
     </ol>
 
-    <h3>Cài game IPA bằng SideStore</h3>
+    <h3>Cài game PVTK bằng iLoader X</h3>
     <ol>
-      <li>Mở <b>LocalDevVPN</b> và bật kết nối.</li>
-      <li>Mở <b>SideStore</b> › tab <b>My Apps</b> › bấm <b>+</b> ở góc trên.</li>
-      <li>Chọn file <code>pvtk-speed-1.ipa</code> trong Tệp › Tải về. Chờ ký và cài xong.</li>
-      <li>Mở game từ màn hình chính.</li>
+      <li>Bật <b>Loopback</b> trong WireGuard, mở <b>iLoader X</b> › tab <b>Install</b>.</li>
+      <li>Chọn <b>Custom .ipa</b> › chọn file IPA trong <b>Tệp › Tải về</b>, hoặc <b>dán link IPA</b> (sao chép ở <a href="#link-ipa">mục Link IPA</a> phía trên).</li>
+      <li>Bấm <b>Install</b>, chờ ký và cài xong, rồi mở game từ màn hình chính.</li>
     </ol>
+    <div class="box tip"><b>Muốn cài cả 5 bản?</b> Apple ID miễn phí chỉ cho <b>3 app cùng lúc</b> (iLoader X đã chiếm 1). Trong iLoader X, cài <b>LiveContainer + SideStore</b>: các game chạy bên trong LiveContainer <b>không bị tính</b> vào giới hạn 3 app.</div>
 
     <h3>Làm mới mỗi 7 ngày</h3>
-    <p>Trước khi hết 7 ngày: bật LocalDevVPN › mở SideStore › My Apps › bấm <b>Refresh All</b>. Nếu quá hạn, game sẽ không mở được cho tới khi làm mới.</p>
-
-    <div class="box warn">Apple ID miễn phí chỉ chạy được <b>3 app cùng lúc</b> (SideStore chiếm 1), nên chỉ cài được <b>2 bản game</b>. Muốn cài đủ 5 bản để treo nhiều tài khoản, dùng <a href="#chung-chi">chứng chỉ</a>.</div>
+    <p>App ký bằng Apple ID miễn phí chạy được 7 ngày. Trước khi hết hạn: bật Loopback › mở iLoader X › <b>My apps</b> › <b>Refresh all</b>. Muốn tự động, xem phần <b>Shortcuts / Refresh by itself</b> trên trang cài đặt iLoader X.</p>
   </section>
 
   <!-- ================= ZEUS ================= -->
   <section>
-    <h2 id="zeus">2. Zeus (ký và cài IPA ngay trên iPhone)</h2>
-    <p>Zeus là app ký IPA trên iPhone, không cần máy tính. Zeus cần một <b>chứng chỉ</b> (xem <a href="#chung-chi">phần 3</a>) để ký app.</p>
-    <p id="zeusLinkWrap" hidden>Tải / hướng dẫn Zeus: <a id="zeusLink" href="#" target="_blank" rel="noopener"></a></p>
+    <h2 id="zeus">2. Zeus (miễn phí, có kho ứng dụng)</h2>
+    <p>Zeus cài ứng dụng lên iPhone không cần jailbreak, miễn phí. Trang chính thức tiếng Việt: <a href="https://getzeus.app/vn/" target="_blank" rel="noopener">getzeus.app/vn</a> · <a href="https://getzeus.app/vn/news/" target="_blank" rel="noopener">Các bài hướng dẫn</a> · Zeus 3.7.1, <b>iOS 17 trở lên</b>.</p>
 
-    <h3>Cài Zeus</h3>
+    <h3>Chọn cách cài Zeus</h3>
+    <table class="compare">
+      <tr><th>Cách</th><th>Cần máy tính</th><th>Ký bằng</th><th>Ghi chú</th></tr>
+      <tr><td><b>A. Zeus Installer từ Safari</b></td><td>Không</td><td>Chứng chỉ của Zeus</td><td>Dễ nhất, 1 chạm, nhưng Apple có thể thu hồi</td></tr>
+      <tr><td><b>B. a-Shell mini</b></td><td>Không (iOS 27+)</td><td>Apple ID của bạn</td><td>Ổn định, không bị thu hồi chung</td></tr>
+      <tr><td><b>C. Zeus Desktop</b></td><td>Có, một lần</td><td>Apple ID của bạn</td><td>Cho iOS 26 trở xuống</td></tr>
+    </table>
+
+    <h3>Cách A — Cài từ Safari (nhanh nhất)</h3>
     <ol>
-      <li>Cài Zeus theo link do bên bán chứng chỉ hoặc nhóm hỗ trợ cung cấp<span id="zeusHint">, hoặc liên hệ quản trị trang để nhận link</span>.</li>
-      <li>Nếu mở Zeus báo chưa tin cậy: <b>Cài đặt › Cài đặt chung › Quản lý VPN &amp; thiết bị</b> › chọn tên chứng chỉ › <b>Tin cậy</b>.</li>
+      <li>Mở <b>Safari</b> trên iPhone, vào <a href="https://install.getzeus.app" target="_blank" rel="noopener">install.getzeus.app</a>.</li>
+      <li>Bấm cài đặt, đăng nhập theo hướng dẫn trên màn hình.</li>
+      <li>Nếu báo chưa tin cậy: <b>Cài đặt › Cài đặt chung › VPN &amp; Quản lý thiết bị</b> › <b>Tin cậy</b>.</li>
+      <li>Nếu sau này Zeus không mở được (bị thu hồi), cài lại theo cách A hoặc chuyển sang cách B.</li>
     </ol>
 
-    <h3>Nhập chứng chỉ vào Zeus</h3>
+    <h3>Cách B — Cài bằng a-Shell mini (iOS 27 trở lên)</h3>
     <ol>
-      <li>Lưu 2 file chứng chỉ vào app Tệp: <code>.p12</code> và <code>.mobileprovision</code>.</li>
-      <li>Mở Zeus › mục <b>Chứng chỉ</b> (Certificates) › bấm <b>+</b> › chọn file <code>.p12</code>, file <code>.mobileprovision</code> và nhập <b>mật khẩu</b> chứng chỉ.</li>
-      <li>Zeus báo chứng chỉ <b>hợp lệ</b> (Valid / Signed) là dùng được. Nếu báo <b>Revoked</b> (bị thu hồi) thì liên hệ bên bán.</li>
+      <li>Tải <b>a-Shell mini</b> và <b>WireGuard</b> trên App Store. Bật <b>Chế độ nhà phát triển</b> (máy sẽ khởi động lại).</li>
+      <li>Mở a-Shell mini, dán lệnh rồi bấm Return:
+        <p><code id="cmdZeus">curl -fsSL "https://install.getzeus.app/ashell/install.sh?b=17" | sh</code> <button class="copy" data-copy="cmdZeus">Sao chép</button></p>
+        Khi được hỏi quyền <b>mạng cục bộ</b>, bấm <b>Cho phép</b>.</li>
+      <li><b>Đăng nhập Apple ID</b> › <b>Sign In</b>, nhập <b>mã 6 số</b> Apple gửi về.</li>
+      <li><b>Ghép đôi (1 lần):</b> bấm <b>Pair This iPhone</b> › <b>Allow</b>. Làm theo 3 bước Zeus đánh dấu: <b>tắt Wi-Fi</b> › <b>bật lại Wi-Fi</b> › <b>Open Settings</b>, vào <b>Quyền riêng tư &amp; Bảo mật › Chế độ nhà phát triển</b> › <b>Ghép đôi với Zeus</b>, nhập mật mã máy và mã ghép đôi.</li>
+      <li><b>Thêm đường hầm:</b> bấm <b>Save</b> cạnh <i>Save the Tunnel to Files</i> › lưu vào Tệp. Mở <b>WireGuard</b> › <b>+</b> › <b>Create from file or archive</b> › chọn <code>Zeus Installer.conf</code> › <b>Cho phép</b> › bật <b>Zeus Installer</b>.</li>
+      <li>Quay lại a-Shell mini › bấm <b>Install</b>. Zeus và zContainer được ký và cài trong vài phút, giữ a-Shell mini mở.</li>
+      <li><b>Cài đặt › Cài đặt chung › VPN &amp; Quản lý thiết bị</b> › Apple ID của bạn › <b>Tin cậy</b>. Mở Zeus, vào <b>Settings › Device Pairing</b> › <b>Thêm đường hầm Zeus</b> › chọn WireGuard.</li>
     </ol>
 
-    <h3>Ký và cài game</h3>
+    <h3>Cách C — iOS 26 trở xuống: dùng Zeus Desktop</h3>
     <ol>
-      <li>Mở app Tệp › Tải về › giữ vào <code>pvtk-speed-1.ipa</code> › <b>Chia sẻ</b> › chọn <b>Zeus</b> (hoặc trong Zeus bấm <b>+</b> để nhập file).</li>
-      <li>Trong Zeus, chọn file IPA › chọn chứng chỉ vừa nhập › bấm <b>Ký</b> (Sign).</li>
-      <li>Ký xong bấm <b>Cài đặt</b> (Install) › xác nhận. Ra màn hình chính chờ app cài xong.</li>
-      <li>Lặp lại với Bản 2 → Bản 5. Mỗi bản đã có Bundle ID riêng nên <b>không cần đổi Bundle ID</b>.</li>
+      <li>Trên máy tính, tải <b>Zeus Desktop</b> (miễn phí, Windows/Mac/Linux) từ <a href="https://getzeus.app/vn/" target="_blank" rel="noopener">getzeus.app</a>.</li>
+      <li>Cắm iPhone vào máy tính bằng cáp, cùng mạng Wi-Fi.</li>
+      <li>Làm như cách B tới bước ghép đôi, bấm <b>Use Zeus Desktop</b> thay vì Pair This iPhone.</li>
+      <li>Trong Zeus Desktop: <b>Advanced › Send Pairing to zinstall</b> › chọn iPhone. Hai bên hiện cùng mã 6 số thì bấm <b>Yes</b>, rồi bấm <b>Install</b>.</li>
     </ol>
+
+    <h3>Cài game PVTK bằng Zeus</h3>
+    <ol>
+      <li>Tải file IPA bằng Safari (nằm trong <b>Tệp › Tải về</b>), hoặc sao chép <a href="#link-ipa">link IPA</a>.</li>
+      <li>Mở <b>Zeus</b>, chọn nhập / cài file IPA (nút <b>+</b>), chọn <code>pvtk-speed-1.ipa</code>. Có thể mở từ app Tệp › giữ file › <b>Chia sẻ</b> › <b>Zeus</b>.</li>
+      <li>Nên cài game <b>vào zContainer</b>: app chạy trong zContainer <b>không bị tính</b> vào giới hạn 3 app, nên cài đủ 5 bản.</li>
+      <li>Lặp lại với Bản 2 → Bản 5. Không cần đổi Bundle ID.</li>
+    </ol>
+
+    <h3>Lưu ý khi dùng Zeus</h3>
+    <ul>
+      <li>Apple ID miễn phí ký app trong <b>7 ngày</b>. Trong Zeus bấm <b>Refresh All</b> để gia hạn tất cả, kể cả Zeus và zContainer.</li>
+      <li>Nếu đã <a href="#chung-chi">mua chứng chỉ</a>, nhập chứng chỉ vào Zeus để ký game dùng lâu dài.</li>
+      <li>Gặp lỗi: xem mục <b>Nếu gặp sự cố</b> trong <a href="https://getzeus.app/vn/news/install-with-a-shell-mini/" target="_blank" rel="noopener">bài hướng dẫn chính thức</a>, hoặc hỏi trên Discord của Zeus.</li>
+    </ul>
   </section>
 
   <!-- ================= CHỨNG CHỈ ================= -->
@@ -128,7 +171,7 @@
     <ol>
       <li>Gửi <b>UDID</b> iPhone cho bên bán. Cách lấy UDID: bên bán thường gửi link cài một hồ sơ để tự đọc UDID; hoặc cắm iPhone vào máy tính, mở iTunes/Finder và bấm vào dòng số sê-ri để hiện UDID.</li>
       <li>Nhận 3 thứ: file <code>.p12</code>, file <code>.mobileprovision</code> và <b>mật khẩu</b>.</li>
-      <li>Nhập vào Zeus và ký IPA như <a href="#zeus">phần 2</a>.</li>
+      <li>Nhập chứng chỉ vào Zeus (hoặc app ký có hỗ trợ <code>.p12</code>), chọn file IPA và bấm ký, cài như <a href="#zeus">phần 2</a>.</li>
     </ol>
 
     <h3>Khi chứng chỉ bị thu hồi</h3>
@@ -148,12 +191,14 @@
 <script src="games.js"></script>
 <script>
   document.getElementById("siteName").textContent = SITE.name;
-  if (SITE.zeusUrl) {
-    const a = document.getElementById("zeusLink");
-    a.href = SITE.zeusUrl; a.textContent = SITE.zeusUrl;
-    document.getElementById("zeusLinkWrap").hidden = false;
-    document.getElementById("zeusHint").hidden = true;
-  }
+  const copy = (txt, btn) => navigator.clipboard.writeText(txt).then(() => { const o = btn.textContent; btn.textContent = "Đã sao chép ✓"; setTimeout(() => (btn.textContent = o), 1500); });
+  const g = GAMES.find((x) => Array.isArray(x.ipa));
+  if (g) document.getElementById("ipaLinks").innerHTML = g.ipa.map((v) =>
+    `<button class="copy" data-url="${v.url}">📋 ${v.label}</button>`).join("");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".copy"); if (!b) return;
+    copy(b.dataset.url || document.getElementById(b.dataset.copy).textContent, b);
+  });
 </script>
 </body>
 </html>

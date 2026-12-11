@@ -7,7 +7,7 @@
 const SITE = {
   name: "Kho Game Mobile",
   slogan: "Tải game JAR · APK · IPA miễn phí — kèm video hướng dẫn cài đặt",
-  zeusUrl: "", // link tải / hướng dẫn Zeus bạn tin dùng (hiện ở trang huong-dan-ios.html)
+  zeusUrl: "https://getzeus.app/vn/", // link tải / hướng dẫn Zeus bạn tin dùng (hiện ở trang huong-dan-ios.html)
   contact: "", // ví dụ: "https://facebook.com/tenban" hoặc "https://zalo.me/0123456789"
 };
 
@@ -30,7 +30,7 @@ const GAMES = [
   {
     name: "Phong Vân Truyền Kỳ Speed (IPA iPhone)",
     version: "Speed + treo game + auto — 5 bản cài song song",
-    desc: "Bản IPA cho iPhone/iPad (iOS 10 trở lên), có sẵn tự động bấm và giữ game chạy nền. 5 bản khác Bundle ID, cài cùng lúc để chơi nhiều tài khoản. Cài bằng Zeus, SideStore hoặc chứng chỉ Apple.",
+    desc: "Bản IPA cho iPhone/iPad (iOS 10 trở lên), có sẵn tự động bấm và giữ game chạy nền. 5 bản khác Bundle ID, cài cùng lúc để chơi nhiều tài khoản. Cài bằng iLoader X, Zeus hoặc chứng chỉ Apple.",
     image: "",
     jar: "",
     apk: "",
@@ -74,16 +74,16 @@ const GAMES = [
 /* Công cụ hỗ trợ: hiện ở mục "Công cụ cần có" */
 const TOOLS = [
   {
-    name: "SideStore",
+    name: "iLoader X",
     os: "iPhone",
-    desc: "Cài IPA miễn phí bằng Apple ID. Làm mới 7 ngày/lần, tối đa 3 app. Bấm để xem hướng dẫn cài và dùng.",
-    url: "huong-dan-ios.html#sidestore",
-    button: "Hướng dẫn SideStore",
+    desc: "Cài IPA miễn phí bằng Apple ID, ngay trên iPhone (iOS 17.4+). Cài đủ 5 bản nhờ LiveContainer. Bấm để xem hướng dẫn tiếng Việt.",
+    url: "huong-dan-ios.html#iloaderx",
+    button: "Hướng dẫn iLoader X",
   },
   {
     name: "Zeus",
     os: "iPhone",
-    desc: "App ký và cài IPA ngay trên iPhone bằng chứng chỉ. Bấm để xem hướng dẫn.",
+    desc: "Cài ứng dụng miễn phí, có kho IPA và zContainer (iOS 17+). Cài từ Safari hoặc a-Shell mini. Bấm để xem hướng dẫn tiếng Việt.",
     url: "huong-dan-ios.html#zeus",
     button: "Hướng dẫn Zeus",
   },

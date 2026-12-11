@@ -184,69 +184,81 @@ const GUIDES = {
   /* ------------------------------------------------------------ IPA */
   ipa: [
     {
-      title: "Tải file IPA bằng Safari",
-      text: "Mở <b>Safari</b>, vào trang web, bấm <b>Tải IPA</b> rồi chọn <b>Tải về</b>. File sẽ nằm trong app <b>Tệp</b>, mục Tải về.",
+      title: "Tải file IPA hoặc sao chép link",
+      text: "Mở <b>Safari</b>, vào trang web, chọn <b>Bản 1</b> ở nút <b>Tải IPA</b> rồi bấm <b>Tải về</b>. File nằm trong <b>Tệp › Tải về</b>. Cũng có thể sao chép link IPA ở trang <b>Hướng dẫn IPA</b> để dán vào app cài.",
       screen: site("ios", `${gameRow}
-        <span class="pbtn" style="background:#ff7a59">Tải JAR</span>
-        <span class="pbtn" style="background:#3ddc84;color:#0d1020">Tải APK</span>
-        <span class="pbtn hl" style="background:#5b8cff">Tải IPA · 30 MB</span>`),
-      tap: [50, 59],
+        <div class="sub" style="margin:6px 2px">Tải IPA · 36 MB / bản</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px">
+        <span class="pbtn hl" style="background:#5b8cff;margin:0">Bản 1</span><span class="pbtn" style="background:#5b8cff;margin:0">2</span><span class="pbtn" style="background:#5b8cff;margin:0">3</span><span class="pbtn" style="background:#5b8cff;margin:0">4</span><span class="pbtn" style="background:#5b8cff;margin:0">5</span></div>`),
+      tap: [22, 38],
     },
     {
-      title: "Có 3 cách cài file IPA",
-      text: "Cách 1: <b>SideStore</b>, miễn phí, làm mới mỗi 7 ngày, chỉ cài được 2 bản game. Cách 2 và 3: <b>Zeus + chứng chỉ</b>, dùng lâu và cài đủ <b>5 bản</b>. Hướng dẫn chi tiết từng cách có ở mục <b>Công cụ cần có</b>.",
+      title: "Chọn 1 trong 3 cách cài",
+      text: "Cách 1: <b>iLoader X</b>, miễn phí. Cách 2: <b>Zeus</b>, miễn phí, có kho ứng dụng. Cách 3: <b>chứng chỉ mua</b>, dùng lâu không phải làm mới. Hướng dẫn chi tiết có ở trang <b>Hướng dẫn IPA</b>.",
       screen: `${sb("ios")}<div class="appbar">Chọn cách cài</div><div class="body">
-        <div class="row">${ico("SS", "#7a4cff")}<div><div class="ttl">SideStore</div><div class="sub">Miễn phí · 7 ngày · tối đa 3 app</div></div></div>
-        <div class="row">${ico("Z", "#111")}<div><div class="ttl">Zeus (app ký)</div><div class="sub">Ký và cài IPA trên máy</div></div></div>
-        <div class="row">${ico("🔑", "#c98a00")}<div><div class="ttl">Chứng chỉ trả phí</div><div class="sub">Theo UDID · dùng ~1 năm</div></div></div></div>`,
+        <div class="row">${ico("iLX", "#1f6feb")}<div><div class="ttl">iLoader X</div><div class="sub">Miễn phí · Apple ID · 7 ngày</div></div></div>
+        <div class="row">${ico("Z", "#111")}<div><div class="ttl">Zeus</div><div class="sub">Miễn phí · có zContainer</div></div></div>
+        <div class="row">${ico("🔑", "#c98a00")}<div><div class="ttl">Chứng chỉ mua</div><div class="sub">Theo UDID · ~1 năm</div></div></div></div>`,
     },
     {
-      title: "Bật Chế độ nhà phát triển",
-      text: "iOS 16 trở lên: vào <b>Cài đặt › Quyền riêng tư & Bảo mật › Chế độ nhà phát triển</b>, bật lên, máy khởi động lại rồi xác nhận <b>Bật</b>.",
-      screen: `${sb("ios")}<div class="appbar">‹ Quyền riêng tư & Bảo mật</div><div class="body">
-        <div class="row hl"><div class="ttl">Chế độ nhà phát triển</div><div class="toggle"></div></div>
-        <div class="note">Mục này chỉ hiện sau khi bạn đã cài SideStore hoặc app ký lần đầu.</div></div>`,
-      tap: [84, 17],
+      title: "Chuẩn bị: WireGuard, a-Shell mini, Chế độ nhà phát triển",
+      text: "Trên <b>App Store</b>, tải miễn phí <b>WireGuard</b> và <b>a-Shell mini</b>. Bật <b>Cài đặt › Quyền riêng tư & Bảo mật › Chế độ nhà phát triển</b>. Nên dùng <b>Apple ID phụ</b>.",
+      screen: `${sb("ios")}<div class="appbar">🔍 App Store</div><div class="body">
+        <div class="row">${ico("WG", "#88171a")}<div><div class="ttl">WireGuard</div><div class="sub">Miễn phí</div></div></div>
+        <div class="row">${ico("a›", "#222")}<div><div class="ttl">a-Shell mini</div><div class="sub">Miễn phí</div></div></div>
+        <div class="row hl"><div class="ttl">Chế độ nhà phát triển</div><div class="toggle"></div></div></div>`,
+      tap: [84, 46],
     },
     {
-      title: "Cách 1 – SideStore: cài lần đầu bằng máy tính",
-      text: "Lần đầu cần máy tính: dùng công cụ cài SideStore trên trang chính thức <b>sidestore.io</b>, cắm cáp iPhone, đăng nhập Apple ID để cài SideStore và file pairing.",
-      screen: `${sb("ios")}<div class="body" style="padding-top:30px;text-align:center">
-        <div style="font-size:40px">💻 ⇄ 📱</div><div class="ttl" style="font-size:13px;margin-top:8px">Cài SideStore qua máy tính</div>
-        <div class="sub">Chỉ cần làm 1 lần</div><div class="prog"><i></i></div>
-        <div class="note" style="text-align:left">Nên dùng Apple ID phụ, không dùng tài khoản chính.</div></div>`,
+      title: "iLoader X: cài lần đầu",
+      text: "Mở trang cài iLoader X bằng Safari, tải <b>Loopback.conf</b> và bật trong <b>WireGuard</b>. Dán lệnh cài vào <b>a-Shell mini</b>, bấm <b>Start pairing</b>, ghép đôi trong <b>Chế độ nhà phát triển</b>, rồi bấm <b>Install iLoader X</b>.",
+      screen: `${sb("ios")}<div class="appbar" style="background:#222;color:#fff">a-Shell mini</div><div class="body">
+        <div class="note" style="font-family:monospace;word-break:break-all">$ curl -fsSL …/sibootX/…/install.sh | sh</div>
+        <div class="row"><div class="ttl">Loopback (WireGuard)</div><div class="toggle"></div></div>
+        <span class="pbtn" style="background:#1f6feb">Start pairing</span>
+        <span class="pbtn hl" style="background:#1f6feb">Install iLoader X</span></div>`,
+      tap: [50, 62],
     },
     {
-      title: "SideStore: thêm file IPA",
-      text: "Mở SideStore, vào tab <b>My Apps</b>, bấm dấu <b>cộng</b> ở góc trên, chọn file IPA trong Tệp. Chờ ký và cài xong.",
-      screen: `${sb("ios")}<div class="appbar">My Apps <span class="hl" style="margin-left:auto;font-size:18px;color:#7a4cff">＋</span></div><div class="body">
-        <div class="row">${ico("SS", "#7a4cff")}<div><div class="ttl">SideStore</div><div class="sub">Hết hạn sau 7 ngày</div></div></div>
-        <div class="row">${ico("G", "#6a4bd8")}<div><div class="ttl">Tên Game Mẫu 1</div><div class="sub">Đang cài…</div><div class="prog"><i></i></div></div></div></div>`,
-      tap: [86, 14],
+      title: "iLoader X: cài game PVTK",
+      text: "Mở <b>iLoader X</b> › tab <b>Install</b> › <b>Custom .ipa</b>. Chọn file trong Tệp hoặc <b>dán link IPA</b>, bấm <b>Install</b>. Muốn cài đủ 5 bản, cài thêm <b>LiveContainer</b> và chạy game bên trong.",
+      screen: `${sb("ios")}<div class="appbar">iLoader X › Install</div><div class="body">
+        <div class="row"><div><div class="ttl">SideStore</div><div class="sub">App store</div></div></div>
+        <div class="row"><div><div class="ttl">LiveContainer + SideStore</div><div class="sub">Không giới hạn 3 app</div></div></div>
+        <div class="row hl">${ico("IPA", "#5b8cff")}<div><div class="ttl">Custom .ipa</div><div class="sub">Chọn file hoặc dán link</div></div></div></div>`,
+      tap: [45, 35],
     },
     {
-      title: "Cách 2 & 3 – Zeus hoặc chứng chỉ",
-      text: "Mở app ký <b>Zeus</b>, nhập file IPA, chọn chứng chỉ đã mua (file <b>.p12</b> và <b>.mobileprovision</b>, kèm mật khẩu), bấm <b>Ký</b> rồi <b>Cài đặt</b>.",
-      screen: `${sb("ios")}<div class="appbar" style="background:#111;color:#fff">Zeus</div><div class="body">
-        <div class="row">${ico("IPA", "#5b8cff")}<div><div class="ttl">game1.ipa</div><div class="sub">Đã nhập</div></div></div>
-        <div class="row">${ico("🔑", "#c98a00")}<div><div class="ttl">Chứng chỉ</div><div class="sub">cert.p12 · .mobileprovision</div></div></div>
-        <span class="pbtn hl" style="background:#111">Ký & Cài đặt</span></div>`,
+      title: "Zeus: cài app Zeus",
+      text: "Cách nhanh: mở Safari vào <b>install.getzeus.app</b> và bấm cài. Cách ổn định (iOS 27+): dán lệnh cài Zeus vào <b>a-Shell mini</b>, đăng nhập Apple ID, ghép đôi, thêm đường hầm vào WireGuard rồi bấm <b>Install</b>.",
+      screen: site("ios", `<div style="text-align:center;padding-top:20px">
+        <div class="ico" style="background:#111;margin:0 auto;width:54px;height:54px;font-size:22px">Z</div>
+        <div class="ttl" style="font-size:14px;margin-top:8px">Zeus</div><div class="sub">Cài ứng dụng. Theo cách mới.</div>
+        <span class="pbtn hl" style="background:#111;margin-top:12px">Tải Zeus</span></div>`).replace("bilynguyen.github.io", "install.getzeus.app"),
       tap: [50, 47],
     },
     {
+      title: "Zeus: cài game vào zContainer",
+      text: "Mở <b>Zeus</b>, bấm <b>+</b> để nhập file <b>pvtk-speed-1.ipa</b> và cài vào <b>zContainer</b>. App trong zContainer không bị tính giới hạn 3 app, nên cài đủ <b>5 bản</b>.",
+      screen: `${sb("ios")}<div class="appbar" style="background:#111;color:#fff">Zeus <span class="hl" style="margin-left:auto;font-size:18px">＋</span></div><div class="body">
+        <div class="row">${ico("IPA", "#5b8cff")}<div><div class="ttl">pvtk-speed-1.ipa</div><div class="sub">Cài vào zContainer</div></div></div>
+        <div class="row">${ico("zC", "#444")}<div><div class="ttl">zContainer</div><div class="sub">PVTK 1-1 · 1-2 · 1-3…</div></div></div></div>`,
+      tap: [86, 14],
+    },
+    {
       title: "Tin cậy nhà phát triển",
-      text: "Nếu mở game báo <b>nhà phát triển không được tin cậy</b>: vào <b>Cài đặt › Cài đặt chung › Quản lý VPN & thiết bị</b>, chọn tên chứng chỉ và bấm <b>Tin cậy</b>.",
-      screen: `${sb("ios")}<div class="appbar">‹ Quản lý VPN & thiết bị</div><div class="body">
+      text: "Lần đầu mở app, nếu báo <b>không được tin cậy</b>: vào <b>Cài đặt › Cài đặt chung › VPN & Quản lý thiết bị</b>, chọn Apple ID hoặc chứng chỉ và bấm <b>Tin cậy</b>.",
+      screen: `${sb("ios")}<div class="appbar">‹ VPN & Quản lý thiết bị</div><div class="body">
         <div class="row"><div><div class="ttl">ỨNG DỤNG NHÀ PHÁT TRIỂN</div><div class="sub">Apple Development: ten@…</div></div></div>
         <span class="pbtn hl" style="background:#3a6df0">Tin cậy “Apple Development”</span></div>`,
       tap: [50, 30],
     },
     {
-      title: "Xong! Nhớ làm mới",
-      text: "Mở game từ màn hình chính để chơi. Dùng SideStore thì nhớ bấm <b>Refresh</b> trước 7 ngày. Chứng chỉ trả phí có thể bị Apple thu hồi, khi đó phải ký lại.",
+      title: "Xong! Nhớ làm mới mỗi 7 ngày",
+      text: "Mở game từ màn hình chính hoặc trong container để chơi. Apple ID miễn phí chạy 7 ngày: vào iLoader X hoặc Zeus bấm <b>Refresh all</b> trước khi hết hạn.",
       screen: `${sb("ios")}<div class="home">
-        <div class="app">${ico("⚙", "#8e8e93")}Cài đặt</div><div class="app">${ico("S", "#1e90ff")}Safari</div>
-        <div class="app">${ico("SS", "#7a4cff")}SideStore</div><div class="app hl">${ico("G", "#6a4bd8")}Game</div></div>`,
+        <div class="app">${ico("iLX", "#1f6feb")}iLoader X</div><div class="app">${ico("Z", "#111")}Zeus</div>
+        <div class="app">${ico("WG", "#88171a")}WireGuard</div><div class="app hl">${ico("P", "#6a4bd8")}PVTK 1-1</div></div>`,
       tap: [87, 14],
     },
   ],
