@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../style.css">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+  body{background:radial-gradient(1200px 600px at 15% 10%,#2a2f6a 0,transparent 70%),radial-gradient(900px 500px at 95% 90%,#4a2a40 0,transparent 70%),#0d1020;font-family:"Segoe UI",system-ui,sans-serif}
+  *{animation:none!important;transition:none!important}
+  .prog i{width:65%!important}
+  .top{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 70px;background:rgba(13,16,32,.6);border-bottom:1px solid var(--line)}
+  .brand{display:flex;gap:16px;align-items:center;font-weight:800;font-size:34px}
+  .brand i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--jar))}
+  .siteurl{font-size:28px;color:var(--muted)}
+  .siteurl b{color:var(--acc)}
+  /* cảnh có điện thoại */
+  .scene{position:absolute;inset:96px 0 120px 0;display:flex;align-items:center;gap:110px;padding:0 120px}
+  .phwrap{width:420px;height:820px;flex:none;position:relative}
+  .phwrap .phone{transform:scale(1.9);transform-origin:0 0;position:absolute;left:0;top:0}
+  .info{flex:1}
+  .badge{display:inline-flex;gap:14px;align-items:center;font-size:30px;font-weight:800;color:#0d1020;background:var(--acc);padding:10px 24px;border-radius:40px}
+  .badge.and{background:var(--apk)} .badge.ios{background:var(--ipa);color:#fff}
+  .info h1{font-size:76px;line-height:1.12;margin:30px 0 28px}
+  .info p{font-size:42px;line-height:1.45;color:#d6daf5;margin:0}
+  .info p b{color:var(--acc)}
+  /* thanh bước dưới cùng */
+  .foot2{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:center;gap:14px;padding:0 120px}
+  .dot{flex:1;height:14px;border-radius:10px;background:var(--line)}
+  .dot.done{background:#6d5a2c} .dot.on{background:var(--acc)}
+  .foot2 span{font-size:26px;color:var(--muted);margin-right:20px;white-space:nowrap}
+  /* cảnh thẻ tiêu đề */
+  .card{position:absolute;inset:96px 0 0 0;display:flex;flex-direction:column;justify-content:center;padding:0 200px}
+  .card .k{font-size:36px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.08em}
+  .card h1{font-size:110px;line-height:1.1;margin:20px 0 30px}
+  .card p{font-size:46px;color:var(--muted);margin:0}
+  .card ul{list-style:none;padding:0;margin:10px 0 0}
+  .card li{font-size:50px;margin:0 0 26px;padding-left:70px;position:relative;color:#d6daf5}
+  .card li::before{content:"✓";position:absolute;left:0;top:-2px;width:50px;height:50px;border-radius:50%;background:var(--apk);color:#0d1020;font-weight:900;font-size:34px;display:grid;place-items:center}
+  .card li b{color:var(--acc)}
+  /* nhịp nháy: f=0 tắt điểm nhấn */
+  body.f0 .hl{outline-color:transparent!important}
+  body.f0 .tap{opacity:.25;transform:scale(.7)}
+  .tap{width:44px;height:44px;margin:-5px 0 0 -5px;background:rgba(255,181,71,.6);border:3px solid #fff;box-shadow:0 0 0 8px rgba(255,181,71,.25)}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand"><i></i>Kho Game Mobile</div><div class="siteurl">🌐 <b>bilynguyen.github.io</b></div></div>
+<div id="root"></div>
+<script src="../guides.js"></script>
+<script src="scenes-jar.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const i = +q.get("i") || 0, f = q.get("f") === "0" ? 0 : 1;
+  document.body.classList.add("f" + f);
+  const s = VIDEO.scenes[i];
+  const root = document.getElementById("root");
+  if (s.type === "card") {
+    root.innerHTML = `<div class="card"><div class="k">${s.kicker}</div><h1>${s.title}</h1>
+      ${s.text ? `<p>${s.text}</p>` : ""}${s.list ? `<ul>${s.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}</div>`;
+  } else {
+    const cls = s.part === "iPhone" ? "ios" : "and";
+    const icon = s.part === "iPhone" ? "🍎" : "🤖";
+    root.innerHTML = `<div class="scene">
+      <div class="phwrap"><div class="phone"><div class="notch"></div><div class="screen">${s.screen}${
+        s.tap ? `<div class="tap" style="left:calc(${s.tap[0]}% - 17px);top:calc(${s.tap[1]}% - 17px)"></div>` : ""}</div></div></div>
+      <div class="info"><span class="badge ${cls}">${icon} ${s.part} · Bước ${s.n}/${s.of}</span>
+        <h1>${s.title}</h1><p>${s.text}</p></div></div>
+      <div class="foot2"><span>${s.part}</span>${Array.from({ length: s.of }, (_, k) =>
+        `<div class="dot ${k + 1 < s.n ? "done" : k + 1 === s.n ? "on" : ""}"></div>`).join("")}</div>`;
+  }
+</script>
+</body>
+</html>

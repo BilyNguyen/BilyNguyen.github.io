@@ -14,6 +14,11 @@ const SITE = {
 /* Nếu sau này bạn quay video thật và đăng YouTube, dán ID video vào đây
    (phần sau "watch?v=" trong link YouTube). Có ID thì trang sẽ hiện video
    YouTube thay cho video hoạt hình. */
+/* Video MP4 có sẵn trên trang (ưu tiên sau YouTube) */
+const VIDEO_FILES = {
+  jar: "videos/huong-dan-cai-jar.mp4",
+};
+
 const YOUTUBE = {
   jar: "",
   apk: "",

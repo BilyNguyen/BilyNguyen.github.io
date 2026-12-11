@@ -4,7 +4,7 @@
 const sb = (os) => `<div class="sb"><span>9:41</span><span>${os === "ios" ? "●●● 🔋" : "▲ 📶 🔋"}</span></div>`;
 const ico = (txt, color) => `<div class="ico" style="background:${color}">${txt}</div>`;
 const site = (os, inner) => `${sb(os)}<div class="url">🔒 bilynguyen.github.io</div><div class="body">${inner}</div>`;
-const gameRow = `<div class="row">${ico("G", "#6a4bd8")}<div><div class="ttl">Phong Vân Truyền Kỳ</div><div class="sub">PVTK</div></div></div>`;
+const gameRow = `<div class="row">${ico("P", "#6a4bd8")}<div><div class="ttl">Phong Vân Truyền Kỳ</div><div class="sub">PVTK</div></div></div>`;
 
 const GUIDES = {
   /* ------------------------------------------------------------ JAR */
@@ -50,7 +50,7 @@ const GUIDES = {
       title: "iPhone – Bước 5: Vào game và chơi",
       text: "Bấm vào game để chạy và chơi trực tiếp bằng cách chạm vào màn hình. Nhớ để <b>tắt bàn phím ảo</b> cho màn hình rộng, dễ nhìn.",
       screen: `<div class="gamescr"><div class="big">PVTK</div><div>480 x 800 · dọc</div></div>`,
-      tap: [50, 64],
+      tap: [50, 45],
     },
     /* ---------- Android ---------- */
     {
@@ -92,7 +92,7 @@ const GUIDES = {
       title: "Android – Bước 5: Vào game và chơi",
       text: "Bấm vào game để chạy và bắt đầu chơi. Chúc bạn chơi vui!",
       screen: `<div class="gamescr"><div class="big">PVTK</div><div>480 x 800 · dọc</div></div>`,
-      tap: [50, 64],
+      tap: [50, 45],
     },
   ],
 

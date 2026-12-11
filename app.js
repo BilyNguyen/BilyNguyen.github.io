@@ -121,10 +121,13 @@
     tab = name;
     document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
     $("#steps").innerHTML = GUIDES[name].map((s, k) => `<li data-i="${k}">${esc(s.title)}</li>`).join("");
-    const yt = YOUTUBE[name];
-    $(".stage").hidden = !!yt; $(".bar").hidden = !!yt; $(".ctrl").hidden = !!yt;
+    const mp4 = typeof VIDEO_FILES !== "undefined" ? VIDEO_FILES[name] : "";
+    const yt = YOUTUBE[name] || mp4;
+    $(".stage").hidden = !!yt; $(".bar").hidden = !!yt; $(".ctrl").hidden = !!yt; $("#steps").hidden = !!mp4;
     $("#yt").hidden = !yt;
-    $("#yt").innerHTML = yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}" allowfullscreen title="Video hướng dẫn"></iframe>` : "";
+    $("#yt").innerHTML = YOUTUBE[name]
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(YOUTUBE[name])}" allowfullscreen title="Video hướng dẫn"></iframe>`
+      : mp4 ? `<video src="${esc(mp4)}" controls playsinline preload="metadata" title="Video hướng dẫn"></video>` : "";
     setPlaying(false);
     idx = 0; show(0);
     if (autoplay && !yt) setPlaying(true);
