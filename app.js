@@ -117,13 +117,35 @@
     if (p) show(idx); else { clearTimeout(timer); cancelAnimationFrame(raf); if (synth) synth.cancel(); }
   }
 
+  const TAB_NAME = { jar: "File JAR (iPhone & Android)", apk: "File APK (Android)", ipa: "File IPA (iPhone)" };
+  const DETAIL = { jar: ["huong-dan-jar.html", "Xem trang hướng dẫn JAR chi tiết"], ipa: ["huong-dan-ios.html", "Xem trang hướng dẫn IPA chi tiết (iLoader X, Zeus, chứng chỉ)"] };
+  function renderText(name, isVideo) {
+    let part = "";
+    const items = GUIDES[name].map((s, k) => {
+      const m = s.title.match(/^(iPhone|Android)\s*[–-]\s*(.*)$/);
+      let head = "";
+      if (m && m[1] !== part) { part = m[1]; head = `<li class="tg-part">${part === "iPhone" ? "🍎 Trên iPhone / iPad" : "🤖 Trên Android"}</li>`; }
+      const title = m ? m[2].replace(/^Bước \d+:\s*/, "") : s.title;
+      return `${head}<li class="tg-step" data-i="${k}"><b>${esc(title)}</b><p>${s.text}</p></li>`;
+    }).join("");
+    const d = DETAIL[name];
+    $("#textGuide").innerHTML = `<h3>📖 Hướng dẫn bằng văn bản: ${TAB_NAME[name]}</h3>
+      <ol class="tg">${items}</ol>${d ? `<p class="tg-more"><a href="${d[0]}">${d[1]} →</a></p>` : ""}`;
+    $("#textGuide").dataset.video = isVideo ? "1" : "";
+  }
+  $("#textGuide") && $("#textGuide").addEventListener("click", (e) => {
+    const li = e.target.closest(".tg-step");
+    if (li && !$("#textGuide").dataset.video) { show(+li.dataset.i); $("#player").scrollIntoView({ behavior: "smooth" }); }
+  });
+
   function openTab(name, autoplay) {
     tab = name;
     document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
     $("#steps").innerHTML = GUIDES[name].map((s, k) => `<li data-i="${k}">${esc(s.title)}</li>`).join("");
     const mp4 = typeof VIDEO_FILES !== "undefined" ? VIDEO_FILES[name] : "";
     const yt = YOUTUBE[name] || mp4;
-    $(".stage").hidden = !!yt; $(".bar").hidden = !!yt; $(".ctrl").hidden = !!yt; $("#steps").hidden = !!mp4;
+    $(".stage").hidden = !!yt; $(".bar").hidden = !!yt; $(".ctrl").hidden = !!yt; $("#steps").hidden = true;
+    renderText(name, !!yt);
     $("#yt").hidden = !yt;
     $("#yt").innerHTML = YOUTUBE[name]
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(YOUTUBE[name])}" allowfullscreen title="Video hướng dẫn"></iframe>`
