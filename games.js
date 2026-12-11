@@ -107,14 +107,14 @@ const TOOLS = [
     name: "Giả lập J2ME (Android)",
     os: "Android",
     desc: "Lên CH Play tìm “J2ME”: có rất nhiều app giả lập file JAR (ví dụ J2ME Loader), tải 1 app bất kỳ. Để màn hình 480 x 800, dọc.",
-    url: "https://play.google.com/store/search?q=J2ME&c=apps",
-    button: "Mở CH Play",
+    url: "huong-dan-jar.html#android",
+    button: "Hướng dẫn cài JAR (Android)",
   },
   {
     name: "CoffeeCat / Manic EMU",
     os: "iPhone",
     desc: "Giả lập để chơi file JAR trên iPhone. Mở App Store, tìm và tải 1 trong 2 app. Để màn hình 480 x 800, dọc.",
-    url: "",
-    button: "",
+    url: "huong-dan-jar.html#iphone",
+    button: "Hướng dẫn cài JAR (iPhone)",
   },
 ];
