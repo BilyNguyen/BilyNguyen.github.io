@@ -4,7 +4,8 @@
   const LABEL = { jar: "Tải JAR", apk: "Tải APK", ipa: "Tải IPA" };
 
   /* ---------- thông tin trang ---------- */
-  document.title = SITE.name;
+  document.title = SITE.name + (SITE.tagline ? " — " + SITE.tagline : "");
+  if (SITE.tagline && $("#heroTag")) $("#heroTag").textContent = "✔ " + SITE.tagline;
   $("#siteName").textContent = SITE.name;
   $("#heroTitle").textContent = SITE.name;
   $("#heroSlogan").textContent = SITE.slogan;

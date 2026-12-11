@@ -4,7 +4,7 @@ const VIDEO = {
   file: "huong-dan-cai-jar",
   scenes: [
     { type: "card", kicker: "Video hướng dẫn", title: "Cài game JAR trên iPhone và Android",
-      text: "Phong Vân Truyền Kỳ · bản JAR · khoảng 3 phút",
+      text: "Phong Vân Truyền Kỳ CMN · bản JAR · khoảng 3 phút",
       say: "Xin chào các bạn! Trong video này, mình sẽ hướng dẫn chi tiết cách tải và cài game Phong Vân Truyền Kỳ bản JAR, trên cả iPhone và điện thoại Android." },
     { type: "card", kicker: "Chuẩn bị", title: "Thông số khuyên dùng",
       list: ["Độ phân giải <b>480 x 800</b> (cao nhất)", "Màn hình <b>dọc</b>", "<b>Tắt</b> bàn phím ảo"],

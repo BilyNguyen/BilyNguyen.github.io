@@ -140,3 +140,4 @@ details p{color:var(--muted);margin:10px 0 0}
 .tg-step p{margin:4px 0 0;color:#cfd4f2;font-size:15px}
 .tg-step p b{color:var(--acc);font-size:inherit}
 .tg-more{margin:14px 0 0;font-weight:700}
+.hero .official{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:30px;background:rgba(61,220,132,.15);border:1px solid var(--apk);color:var(--apk);font-weight:700;font-size:15px}

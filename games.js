@@ -5,8 +5,9 @@
    ========================================================= */
 
 const SITE = {
-  name: "Kho Game Mobile",
-  slogan: "Tải game JAR · APK · IPA miễn phí — kèm video hướng dẫn cài đặt",
+  name: "Phong Vân Truyền Kỳ CMN",
+  tagline: "Chính thống của NPH Game CMN",
+  slogan: "Trang tải game chính thống của NPH Game CMN — JAR · APK · IPA miễn phí, kèm video hướng dẫn cài đặt",
   zeusUrl: "https://getzeus.app/vn/", // link tải / hướng dẫn Zeus bạn tin dùng (hiện ở trang huong-dan-ios.html)
   contact: "", // ví dụ: "https://facebook.com/tenban" hoặc "https://zalo.me/0123456789"
 };
@@ -16,7 +17,7 @@ const SITE = {
    YouTube thay cho video hoạt hình. */
 /* Video MP4 có sẵn trên trang (ưu tiên sau YouTube) */
 const VIDEO_FILES = {
-  jar: "videos/huong-dan-cai-jar.mp4",
+  jar: "videos/huong-dan-cai-jar.mp4?v=2",
 };
 
 const YOUTUBE = {
