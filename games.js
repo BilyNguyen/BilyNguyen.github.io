@@ -83,7 +83,7 @@ const TOOLS = [
   {
     name: "Zeus",
     os: "iPhone",
-    desc: "Cài ứng dụng miễn phí, có kho IPA và zContainer (iOS 17+). Cài từ Safari hoặc a-Shell mini. Bấm để xem hướng dẫn tiếng Việt.",
+    desc: "Cài ứng dụng miễn phí, có kho IPA và zContainer (iOS 17+). Cài từ Safari hoặc a-Shell mini. zContainer: iOS 18 trở xuống dùng bản 1.1.1, iOS 26 trở lên dùng bản mới.",
     url: "huong-dan-ios.html#zeus",
     button: "Hướng dẫn Zeus",
   },

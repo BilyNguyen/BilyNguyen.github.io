@@ -239,10 +239,10 @@ const GUIDES = {
     },
     {
       title: "Zeus: cài game vào zContainer",
-      text: "Mở <b>Zeus</b>, bấm <b>+</b> để nhập file <b>pvtk-speed-1.ipa</b> và cài vào <b>zContainer</b>. App trong zContainer không bị tính giới hạn 3 app, nên cài đủ <b>5 bản</b>.",
+      text: "Cài <b>zContainer</b> trong Zeus: <b>iOS 18 trở xuống</b> chọn <b>Phiên bản cũ hơn › 1.1.1</b>, <b>iOS 26 trở lên</b> cài bản mới nhất. Rồi bấm <b>+</b> nhập file <b>pvtk-speed-1.ipa</b> vào zContainer để cài đủ <b>5 bản</b>.",
       screen: `${sb("ios")}<div class="appbar" style="background:#111;color:#fff">Zeus <span class="hl" style="margin-left:auto;font-size:18px">＋</span></div><div class="body">
         <div class="row">${ico("IPA", "#5b8cff")}<div><div class="ttl">pvtk-speed-1.ipa</div><div class="sub">Cài vào zContainer</div></div></div>
-        <div class="row">${ico("zC", "#444")}<div><div class="ttl">zContainer</div><div class="sub">PVTK 1-1 · 1-2 · 1-3…</div></div></div></div>`,
+        <div class="row">${ico("zC", "#c2187a")}<div><div class="ttl">zContainer</div><div class="sub">iOS ≤18: bản 1.1.1 · iOS 26+: bản mới</div></div></div></div>`,
       tap: [86, 14],
     },
     {
