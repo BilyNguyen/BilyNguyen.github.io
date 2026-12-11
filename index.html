@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho Game Mobile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#"><span class="logo-dot"></span><span id="siteName">Kho Game</span></a>
+    <nav>
+      <a href="#games">Game</a>
+      <a href="#guides">Hướng dẫn</a>
+      <a href="#faq">Hỏi đáp</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 id="heroTitle">Kho Game</h1>
+    <p id="heroSlogan"></p>
+    <div class="pick">
+      <p class="pick-q">Máy của bạn là gì? Chọn để xem cách cài:</p>
+      <div class="pick-row">
+        <button class="chip" data-go="jar"><b>JAR</b><span>iPhone &amp; Android (giả lập)</span></button>
+        <button class="chip" data-go="apk"><b>APK</b><span>Android</span></button>
+        <button class="chip" data-go="ipa"><b>IPA</b><span>iPhone / iPad</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="games">
+    <div class="sec-head">
+      <h2>Danh sách game</h2>
+      <input id="search" type="search" placeholder="Tìm game…" aria-label="Tìm game">
+    </div>
+    <div id="gameList" class="grid"></div>
+  </section>
+
+  <section id="guides">
+    <h2>Video hướng dẫn tải &amp; cài đặt</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" data-tab="jar" role="tab">1. File JAR (iPhone &amp; Android)</button>
+      <button class="tab" data-tab="apk" role="tab">2. File APK (Android)</button>
+      <button class="tab" data-tab="ipa" role="tab">3. File IPA (iPhone)</button>
+    </div>
+
+    <div class="player" id="player">
+      <div class="stage">
+        <div class="phone" id="phone"><div class="notch"></div><div class="screen" id="screen"></div></div>
+        <div class="cap">
+          <div class="step-no" id="stepNo"></div>
+          <h3 id="capTitle"></h3>
+          <p id="capText"></p>
+        </div>
+      </div>
+      <div class="yt" id="yt" hidden></div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="ctrl">
+        <button id="prev" aria-label="Bước trước">⏮</button>
+        <button id="play" class="play" aria-label="Phát / tạm dừng">▶</button>
+        <button id="next" aria-label="Bước sau">⏭</button>
+        <span class="time" id="time"></span>
+        <label class="voice"><input type="checkbox" id="voice" checked> Thuyết minh</label>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Hỏi đáp nhanh</h2>
+    <details><summary>Tải về xong không thấy file ở đâu?</summary><p>Android: mở app <b>Tệp / File Manager</b> → thư mục <b>Download</b>. iPhone: mở app <b>Tệp</b> → <b>Trên iPhone</b> → <b>Tải về</b>.</p></details>
+    <details><summary>Android báo “Ứng dụng không tương thích” hoặc vào game bị văng?</summary><p>Game cũ thường viết cho Android đời thấp. Hãy cài <b>Virtual Master</b> rồi chạy game trong máy ảo Android 7.1.2 (xem video số 2, phần cuối).</p></details>
+    <details><summary>iPhone cài xong mở app báo “Nhà phát triển không được tin cậy”?</summary><p>Vào <b>Cài đặt → Cài đặt chung → Quản lý VPN &amp; thiết bị</b>, chọn tên chứng chỉ/Apple ID → <b>Tin cậy</b>.</p></details>
+    <details><summary>Cài bằng SideStore được 7 ngày thì app không mở được?</summary><p>Apple ID miễn phí chỉ ký được 7 ngày. Mở SideStore và bấm <b>Refresh</b> trước khi hết hạn. Muốn dùng lâu không phải làm mới thì dùng chứng chỉ trả phí.</p></details>
+    <details><summary>Bật Developer Mode (Chế độ nhà phát triển) ở đâu?</summary><p>iOS 16 trở lên: <b>Cài đặt → Quyền riêng tư &amp; Bảo mật → Chế độ nhà phát triển</b> → Bật → máy khởi động lại → xác nhận Bật.</p></details>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p id="contact"></p>
+    <p class="muted">Chỉ chia sẻ game bạn có quyền phát hành. Cài ứng dụng ngoài kho chính thức có rủi ro — tự chịu trách nhiệm.</p>
+  </div>
+</footer>
+
+<script src="games.js"></script>
+<script src="guides.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

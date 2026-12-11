@@ -1,0 +1,138 @@
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const LABEL = { jar: "Tải JAR", apk: "Tải APK", ipa: "Tải IPA" };
+
+  /* ---------- thông tin trang ---------- */
+  document.title = SITE.name;
+  $("#siteName").textContent = SITE.name;
+  $("#heroTitle").textContent = SITE.name;
+  $("#heroSlogan").textContent = SITE.slogan;
+  if (SITE.contact) $("#contact").innerHTML = `Liên hệ / báo lỗi: <a href="${esc(SITE.contact)}" target="_blank" rel="noopener">${esc(SITE.contact)}</a>`;
+
+  /* ---------- danh sách game ---------- */
+  function renderGames(q = "") {
+    q = q.trim().toLowerCase();
+    const list = GAMES.filter((g) => !q || g.name.toLowerCase().includes(q));
+    $("#gameList").innerHTML = list.length
+      ? list.map((g) => {
+          const thumb = g.image
+            ? `<img class="thumb" src="${esc(g.image)}" alt="">`
+            : `<div class="thumb">${esc(g.name.charAt(0).toUpperCase())}</div>`;
+          const btns = ["jar", "apk", "ipa"].filter((t) => g[t]).map((t) =>
+            `<a class="btn ${t}" href="${esc(g[t])}" rel="nofollow">${LABEL[t]}${g.size && g.size[t] ? `<small>${esc(g.size[t])}</small>` : ""}</a>`
+          ).join("");
+          return `<article class="game"><div class="game-top">${thumb}<div><h3>${esc(g.name)}</h3>
+            <div class="ver">${g.version ? "Phiên bản " + esc(g.version) : ""}</div></div></div>
+            <p>${esc(g.desc || "")}</p><div class="dl">${btns}</div>
+            <div class="howto">Chưa biết cài? <a href="#guides" data-go="${g.ipa && !g.apk ? "ipa" : g.apk ? "apk" : "jar"}">Xem video hướng dẫn</a></div></article>`;
+        }).join("")
+      : `<p class="empty">Không tìm thấy game.</p>`;
+  }
+  $("#search").addEventListener("input", (e) => renderGames(e.target.value));
+  renderGames();
+
+  /* ---------- trình phát video hướng dẫn ---------- */
+  let tab = "jar", idx = 0, playing = false, timer = null, t0 = 0, dur = 0, raf = null;
+  let viVoice = null;
+  const synth = window.speechSynthesis;
+
+  function pickVoice() {
+    if (!synth) return;
+    viVoice = synth.getVoices().find((v) => /^vi/i.test(v.lang)) || null;
+    const box = $("#voice");
+    box.disabled = !viVoice;
+    box.parentElement.title = viVoice ? "" : "Máy/trình duyệt này chưa có giọng đọc tiếng Việt";
+    if (!viVoice) box.checked = false;
+  }
+  if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; } else { $("#voice").disabled = true; $("#voice").checked = false; }
+
+  const plain = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent; };
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const stepDur = (st) => Math.max(5500, plain(st.text).length * 75);
+  const total = () => GUIDES[tab].reduce((a, s) => a + stepDur(s), 0) / 1000;
+  const elapsedBefore = (i) => GUIDES[tab].slice(0, i).reduce((a, s) => a + stepDur(s), 0) / 1000;
+
+  function show(i) {
+    const steps = GUIDES[tab];
+    idx = Math.max(0, Math.min(i, steps.length - 1));
+    const st = steps[idx];
+    const scr = $("#screen");
+    scr.classList.remove("anim"); void scr.offsetWidth; scr.classList.add("anim");
+    scr.innerHTML = st.screen + (st.tap ? `<div class="tap" style="left:calc(${st.tap[0]}% - 17px);top:calc(${st.tap[1]}% - 17px)"></div>` : "");
+    $("#stepNo").textContent = `Bước ${idx + 1} / ${steps.length}`;
+    $("#capTitle").textContent = st.title;
+    $("#capText").innerHTML = st.text;
+    document.querySelectorAll("#steps li").forEach((li, k) => li.classList.toggle("on", k === idx));
+    dur = stepDur(st); t0 = performance.now();
+    clearTimeout(timer);
+    if (synth) synth.cancel();
+    if (playing) run();
+    else paint(0);
+  }
+
+  function run() {
+    const st = GUIDES[tab][idx];
+    let spoke = false, timeUp = false;
+    const advance = () => { if (spoke && timeUp) next(true); };
+    if ($("#voice").checked && viVoice) {
+      const u = new SpeechSynthesisUtterance(st.title + ". " + plain(st.text));
+      u.voice = viVoice; u.lang = viVoice.lang; u.rate = 1;
+      u.onend = u.onerror = () => { spoke = true; setTimeout(advance, 600); };
+      synth.speak(u);
+    } else spoke = true;
+    timer = setTimeout(() => { timeUp = true; advance(); }, dur);
+    tick();
+  }
+
+  function paint(frac) {
+    const sec = elapsedBefore(idx) + frac * dur / 1000;
+    $("#barFill").style.width = (sec / total()) * 100 + "%";
+    $("#time").textContent = `${fmt(sec)} / ${fmt(total())}`;
+  }
+  function tick() {
+    cancelAnimationFrame(raf);
+    const loop = () => { if (!playing) return; paint(Math.min(1, (performance.now() - t0) / dur)); raf = requestAnimationFrame(loop); };
+    loop();
+  }
+
+  function next(auto) {
+    if (idx >= GUIDES[tab].length - 1) { if (auto) { setPlaying(false); paint(1); } return; }
+    show(idx + 1);
+  }
+  function setPlaying(p) {
+    playing = p;
+    $("#play").textContent = p ? "⏸" : "▶";
+    if (p) show(idx); else { clearTimeout(timer); cancelAnimationFrame(raf); if (synth) synth.cancel(); }
+  }
+
+  function openTab(name, autoplay) {
+    tab = name;
+    document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
+    $("#steps").innerHTML = GUIDES[name].map((s, k) => `<li data-i="${k}">${esc(s.title)}</li>`).join("");
+    const yt = YOUTUBE[name];
+    $(".stage").hidden = !!yt; $(".bar").hidden = !!yt; $(".ctrl").hidden = !!yt;
+    $("#yt").hidden = !yt;
+    $("#yt").innerHTML = yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}" allowfullscreen title="Video hướng dẫn"></iframe>` : "";
+    setPlaying(false);
+    idx = 0; show(0);
+    if (autoplay && !yt) setPlaying(true);
+  }
+
+  $("#play").onclick = () => setPlaying(!playing);
+  $("#prev").onclick = () => show(idx - 1);
+  $("#next").onclick = () => show(idx + 1);
+  $("#voice").onchange = () => { if (playing) show(idx); };
+  $("#steps").onclick = (e) => { const li = e.target.closest("li"); if (li) show(+li.dataset.i); };
+  document.querySelectorAll(".tab").forEach((b) => (b.onclick = () => openTab(b.dataset.tab)));
+  document.addEventListener("click", (e) => {
+    const go = e.target.closest("[data-go]");
+    if (!go) return;
+    e.preventDefault();
+    openTab(go.dataset.go, true);
+    $("#guides").scrollIntoView({ behavior: "smooth" });
+  });
+
+  const hash = location.hash.replace("#", "");
+  openTab(GUIDES[hash] ? hash : "jar");
+})();
