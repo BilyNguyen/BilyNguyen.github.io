@@ -36,12 +36,12 @@
     <p>Có 3 cách. Chọn 1 cách phù hợp, rồi tải file IPA ở <a href="./#games">trang chính</a> bằng Safari (file nằm trong app <b>Tệp › Tải về</b>).</p>
 
     <table class="compare">
-      <tr><th></th><th>SideStore</th><th>Zeus + chứng chỉ</th><th>Chứng chỉ Apple Developer</th></tr>
-      <tr><td>Chi phí</td><td>Miễn phí</td><td>Trả phí chứng chỉ (bên bán)</td><td>99 USD/năm (Apple)</td></tr>
-      <tr><td>Cần máy tính</td><td>Có (lần đầu)</td><td>Không</td><td>Không (sau khi có chứng chỉ)</td></tr>
-      <tr><td>Thời hạn app</td><td>7 ngày, phải làm mới</td><td>Theo hạn chứng chỉ (thường ~1 năm)</td><td>1 năm</td></tr>
-      <tr><td>Số app</td><td>Tối đa 3 app (gồm cả SideStore)</td><td>Không giới hạn — cài đủ 5 bản</td><td>Không giới hạn — cài đủ 5 bản</td></tr>
-      <tr><td>Rủi ro</td><td>Thấp</td><td>Chứng chỉ có thể bị Apple thu hồi</td><td>Thấp nhất</td></tr>
+      <tr><th></th><th>SideStore</th><th>Zeus + chứng chỉ</th></tr>
+      <tr><td>Chi phí</td><td>Miễn phí</td><td>Trả phí chứng chỉ (bên bán)</td></tr>
+      <tr><td>Cần máy tính</td><td>Có (lần đầu)</td><td>Không</td></tr>
+      <tr><td>Thời hạn app</td><td>7 ngày, phải làm mới</td><td>Theo hạn chứng chỉ (thường ~1 năm)</td></tr>
+      <tr><td>Số app</td><td>Tối đa 3 app (gồm cả SideStore)</td><td>Không giới hạn — cài đủ 5 bản</td></tr>
+      <tr><td>Rủi ro</td><td>Thấp</td><td>Chứng chỉ có thể bị Apple thu hồi</td></tr>
     </table>
 
     <div class="toc">
@@ -119,16 +119,13 @@
   <section>
     <h2 id="chung-chi">3. Mua và sử dụng chứng chỉ Apple</h2>
 
-    <h3>Cách A — Chứng chỉ chính chủ (ổn định nhất)</h3>
-    <ol>
-      <li>Đăng ký <b>Apple Developer Program</b> tại trang chính thức: <a href="https://developer.apple.com/programs/" target="_blank" rel="noopener">developer.apple.com/programs</a> — 99 USD/năm.</li>
-      <li>Sau khi được duyệt, thêm UDID iPhone vào tài khoản, tạo chứng chỉ <b>Development</b> và file <b>Provisioning Profile</b> (.mobileprovision).</li>
-      <li>Xuất chứng chỉ ra file <code>.p12</code> (đặt mật khẩu), rồi nhập vào Zeus như phần 2.</li>
-    </ol>
+    <h3>Tìm nơi bán chứng chỉ</h3>
+    <p>Lên Google tìm các trang bán chứng chỉ Apple theo UDID:</p>
+    <p><a class="btn ipa" style="display:inline-block;padding:11px 18px" href="https://www.google.com/search?q=mua+ch%E1%BB%A9ng+ch%E1%BB%89+apple+UDID+k%C3%BD+IPA" target="_blank" rel="noopener">🔍 Tìm “mua chứng chỉ apple UDID” trên Google</a></p>
+    <p>Gợi ý chọn: ưu tiên nơi có <b>bảo hành khi bị thu hồi</b>, nhiều đánh giá tốt, hỗ trợ qua Zalo/Facebook. Hỏi rõ <b>thời hạn</b> (thường ~1 năm) và <b>chính sách bảo hành</b> trước khi trả tiền.</p>
 
-    <h3>Cách B — Mua chứng chỉ theo UDID từ bên bán</h3>
+    <h3>Mua và sử dụng</h3>
     <ol>
-      <li>Chọn bên bán uy tín, có <b>bảo hành khi bị thu hồi</b> (thường hạn ~1 năm). Hỏi rõ thời hạn và chính sách bảo hành trước khi trả tiền.</li>
       <li>Gửi <b>UDID</b> iPhone cho bên bán. Cách lấy UDID: bên bán thường gửi link cài một hồ sơ để tự đọc UDID; hoặc cắm iPhone vào máy tính, mở iTunes/Finder và bấm vào dòng số sê-ri để hiện UDID.</li>
       <li>Nhận 3 thứ: file <code>.p12</code>, file <code>.mobileprovision</code> và <b>mật khẩu</b>.</li>
       <li>Nhập vào Zeus và ký IPA như <a href="#zeus">phần 2</a>.</li>
