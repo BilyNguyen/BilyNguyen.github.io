@@ -3,67 +3,16 @@
 
 const sb = (os) => `<div class="sb"><span>9:41</span><span>${os === "ios" ? "●●● 🔋" : "▲ 📶 🔋"}</span></div>`;
 const ico = (txt, color) => `<div class="ico" style="background:${color}">${txt}</div>`;
-const site = (os, inner) => `${sb(os)}<div class="url">🔒 ten-ban.github.io/game</div><div class="body">${inner}</div>`;
-const gameRow = `<div class="row">${ico("G", "#6a4bd8")}<div><div class="ttl">Tên Game Mẫu 1</div><div class="sub">Phiên bản 1.0</div></div></div>`;
+const site = (os, inner) => `${sb(os)}<div class="url">🔒 bilynguyen.github.io</div><div class="body">${inner}</div>`;
+const gameRow = `<div class="row">${ico("G", "#6a4bd8")}<div><div class="ttl">Phong Vân Truyền Kỳ</div><div class="sub">PVTK</div></div></div>`;
 
 const GUIDES = {
   /* ------------------------------------------------------------ JAR */
   jar: [
+    /* ---------- iPhone ---------- */
     {
-      title: "Vào trang web, chọn game",
-      text: "Mở trình duyệt, vào trang web của chúng tôi. Tìm game bạn thích rồi bấm nút <b>Tải JAR</b>.",
-      screen: site("and", `${gameRow}
-        <span class="pbtn hl" style="background:#ff7a59">Tải JAR · 1 MB</span>
-        <span class="pbtn" style="background:#3ddc84">Tải APK</span>
-        <span class="pbtn" style="background:#5b8cff">Tải IPA</span>`),
-      tap: [50, 37],
-    },
-    {
-      title: "Lưu file về máy",
-      text: "Trình duyệt hỏi có tải file không, bấm <b>Tải xuống</b>. File .jar sẽ nằm trong thư mục <b>Download</b>.",
-      screen: site("and", `${gameRow}<div class="dim"></div>
-        <div class="dialog"><div class="ttl">Tải xuống tệp?</div><div class="sub">game1.jar · 1 MB</div>
-        <div class="dbtns"><span style="color:#999">Huỷ</span><span class="hl">Tải xuống</span></div></div>`),
-      tap: [76, 52],
-    },
-    {
-      title: "Android: cài giả lập J2ME từ CH Play",
-      text: "Mở <b>CH Play</b>, tìm giả lập J2ME, ví dụ <b>J2ME Loader</b>, và bấm <b>Cài đặt</b>. Đây là giả lập Java miễn phí, chạy được hầu hết game JAR.",
-      screen: `${sb("and")}<div class="appbar">🔍 J2ME Loader</div><div class="body">
-        <div class="row">${ico("J2", "#e8711c")}<div><div class="ttl">J2ME Loader</div><div class="sub">Trình giả lập Java ME</div></div></div>
-        <span class="pbtn hl" style="background:#01875f">Cài đặt</span>
-        <div class="note">Miễn phí · không quảng cáo</div></div>`,
-      tap: [50, 32],
-    },
-    {
-      title: "Thêm file JAR vào giả lập",
-      text: "Mở J2ME Loader, bấm nút <b>dấu cộng</b> góc dưới, vào thư mục <b>Download</b> và chọn file <b>game1.jar</b>.",
-      screen: `${sb("and")}<div class="appbar" style="background:#e8711c;color:#fff">J2ME Loader</div><div class="body">
-        <div class="row">${ico("📁", "#888")}<div><div class="ttl">Download</div><div class="sub">Thư mục</div></div></div>
-        <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">game1.jar</div><div class="sub">1 MB</div></div></div>
-        </div><div style="position:absolute;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#e8711c;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700">+</div>`,
-      tap: [42, 33],
-    },
-    {
-      title: "Chỉnh màn hình và bàn phím",
-      text: "Giả lập cài xong sẽ hiện game trong danh sách. Giữ vào game, chọn <b>Cài đặt</b> để chỉnh độ phân giải, ví dụ <b>240 x 320</b>, và bật <b>bàn phím ảo</b>.",
-      screen: `${sb("and")}<div class="appbar">Cài đặt game</div><div class="body">
-        <div class="row"><div><div class="ttl">Độ phân giải</div><div class="sub">240 x 320</div></div></div>
-        <div class="row"><div class="ttl">Bàn phím ảo</div><div class="toggle"></div></div>
-        <div class="row"><div class="ttl">Giữ tỉ lệ màn hình</div><div class="toggle"></div></div>
-        <span class="pbtn hl" style="background:#e8711c">Chạy game</span></div>`,
-      tap: [50, 47],
-    },
-    {
-      title: "Vào game và chơi!",
-      text: "Bấm vào game để chạy. Dùng bàn phím ảo trên màn hình như bàn phím điện thoại cũ. Phím <b>5</b> thường là nút chọn.",
-      screen: `<div class="gamescr"><div class="big">GAME</div><div>Bấm 5 để bắt đầu</div>
-        <div class="keypad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>`,
-      tap: [50, 64],
-    },
-    {
-      title: "iPhone: cài giả lập từ App Store",
-      text: "Trên iPhone, mở <b>App Store</b>, tìm và tải app <b>CoffeeCat</b> hoặc <b>Manic EMU</b>. Cả hai đều chạy được game JAR.",
+      title: "iPhone – Bước 1: Tải app giả lập",
+      text: "Mở <b>App Store</b>, tìm <b>CoffeeCat</b> hoặc <b>Manic EMU</b>. Chỉ cần tải <b>một trong hai</b> app về máy.",
       screen: `${sb("ios")}<div class="appbar">🔍 App Store</div><div class="body">
         <div class="row">${ico("☕", "#8b5a2b")}<div><div class="ttl">CoffeeCat</div><div class="sub">Giả lập game Java</div></div><span class="hl" style="margin-left:auto;background:#e9ebf3;color:#3a6df0;border-radius:12px;padding:3px 10px;font-weight:800">NHẬN</span></div>
         <div class="row">${ico("ME", "#e0245e")}<div><div class="ttl">Manic EMU</div><div class="sub">Giả lập nhiều hệ máy</div></div><span style="margin-left:auto;background:#e9ebf3;color:#3a6df0;border-radius:12px;padding:3px 10px;font-weight:800">NHẬN</span></div>
@@ -71,18 +20,78 @@ const GUIDES = {
       tap: [83, 18],
     },
     {
-      title: "iPhone: mở file JAR bằng giả lập",
-      text: "Tải file JAR bằng <b>Safari</b>. Mở app <b>Tệp</b>, vào <b>Tải về</b>, giữ vào file .jar, chọn <b>Chia sẻ</b> rồi chọn <b>CoffeeCat</b> hoặc <b>Manic EMU</b>. Cũng có thể mở app giả lập và bấm <b>dấu cộng</b> để nhập file.",
-      screen: `${sb("ios")}<div class="appbar">Tệp › Tải về</div><div class="body">
-        <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">game1.jar</div><div class="sub">Chia sẻ › Mở bằng giả lập</div></div></div>
-        <div class="row">${ico("☕", "#8b5a2b")}<div class="ttl">CoffeeCat</div></div>
-        <div class="row">${ico("ME", "#e0245e")}<div class="ttl">Manic EMU</div></div></div>`,
-      tap: [40, 23],
+      title: "iPhone – Bước 2: Tải file JAR từ trang web",
+      text: "Mở <b>Safari</b>, vào trang web, chọn game và bấm <b>Tải JAR</b>. Chọn <b>Tải về</b> để lưu file vào app <b>Tệp</b> trên máy.",
+      screen: site("ios", `${gameRow}
+        <span class="pbtn hl" style="background:#ff7a59">Tải JAR · 22 MB</span>
+        <div class="dim"></div><div class="dialog"><div class="ttl">Bạn có muốn tải về “pvtk-v36.jar”?</div>
+        <div class="dbtns"><span style="color:#999">Xem</span><span class="hl">Tải về</span></div></div>`),
+      tap: [80, 50],
     },
     {
-      title: "iPhone: vào game và chơi",
-      text: "Trong app giả lập, bấm vào game để chạy. Dùng bàn phím ảo trên màn hình để điều khiển, phím <b>5</b> thường là nút chọn.",
-      screen: `<div class="gamescr"><div class="big">GAME</div><div>Bấm 5 để bắt đầu</div>
+      title: "iPhone – Bước 3: Mở app giả lập để cài game",
+      text: "Mở <b>CoffeeCat</b> hoặc <b>Manic EMU</b>, bấm <b>dấu cộng</b> để thêm game, vào <b>Tệp › Tải về</b> và chọn file <b>.jar</b> vừa tải.",
+      screen: `${sb("ios")}<div class="appbar">CoffeeCat <span class="hl" style="margin-left:auto;font-size:18px;color:#3a6df0">＋</span></div><div class="body">
+        <div class="row">${ico("📁", "#888")}<div><div class="ttl">Tệp › Tải về</div><div class="sub">Chọn file game</div></div></div>
+        <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">pvtk-v36.jar</div><div class="sub">22 MB</div></div></div></div>`,
+      tap: [86, 14],
+    },
+    {
+      title: "iPhone – Bước 4: Chỉnh màn hình 480 x 800, màn hình dọc",
+      text: "Vào cài đặt của game trong app giả lập. Chọn độ phân giải cao nhất <b>480 x 800</b> và để <b>màn hình dọc</b>.",
+      screen: `${sb("ios")}<div class="appbar">Cài đặt game</div><div class="body">
+        <div class="row hl"><div><div class="ttl">Độ phân giải</div><div class="sub">480 x 800 (cao nhất)</div></div></div>
+        <div class="row"><div><div class="ttl">Hướng màn hình</div><div class="sub">Dọc</div></div></div>
+        <span class="pbtn" style="background:#3a6df0">Lưu và chạy game</span></div>`,
+      tap: [40, 18],
+    },
+    {
+      title: "iPhone – Bước 5: Vào game và chơi",
+      text: "Bấm vào game để chạy. Dùng bàn phím ảo trên màn hình để điều khiển, phím <b>5</b> thường là nút chọn.",
+      screen: `<div class="gamescr"><div class="big">PVTK</div><div>480 x 800 · dọc</div>
+        <div class="keypad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>`,
+      tap: [50, 64],
+    },
+    /* ---------- Android ---------- */
+    {
+      title: "Android – Bước 1: Tải app giả lập J2ME",
+      text: "Mở <b>CH Play</b>, gõ tìm <b>J2ME</b>. Có rất nhiều app giả lập file JAR, ví dụ <b>J2ME Loader</b>. Bạn tải và cài một app bất kỳ.",
+      screen: `${sb("and")}<div class="appbar">🔍 J2ME</div><div class="body">
+        <div class="row hl">${ico("J2", "#e8711c")}<div><div class="ttl">J2ME Loader</div><div class="sub">Giả lập Java ME</div></div></div>
+        <div class="row">${ico("J", "#2b7de9")}<div><div class="ttl">Giả lập J2ME khác…</div><div class="sub">Nhiều lựa chọn</div></div></div>
+        <span class="pbtn" style="background:#01875f">Cài đặt</span></div>`,
+      tap: [40, 18],
+    },
+    {
+      title: "Android – Bước 2: Tải file JAR từ trang web",
+      text: "Mở <b>Chrome</b>, vào trang web, chọn game và bấm <b>Tải JAR</b>. File sẽ được lưu trong thư mục <b>Download</b>.",
+      screen: site("and", `${gameRow}
+        <span class="pbtn hl" style="background:#ff7a59">Tải JAR · 22 MB</span>`),
+      tap: [50, 37],
+    },
+    {
+      title: "Android – Bước 3: Mở app giả lập để cài game",
+      text: "Mở app giả lập vừa cài, bấm <b>dấu cộng</b>, vào thư mục <b>Download</b> và chọn file <b>.jar</b>.",
+      screen: `${sb("and")}<div class="appbar" style="background:#e8711c;color:#fff">J2ME Loader</div><div class="body">
+        <div class="row">${ico("📁", "#888")}<div><div class="ttl">Download</div><div class="sub">Thư mục</div></div></div>
+        <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">pvtk-v36.jar</div><div class="sub">22 MB</div></div></div>
+        </div><div style="position:absolute;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#e8711c;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700">+</div>`,
+      tap: [42, 33],
+    },
+    {
+      title: "Android – Bước 4: Chỉnh màn hình 480 x 800, màn hình dọc",
+      text: "Trong cài đặt game, chọn độ phân giải cao nhất <b>480 x 800</b>, để <b>màn hình dọc</b> và bật <b>bàn phím ảo</b>.",
+      screen: `${sb("and")}<div class="appbar">Cài đặt game</div><div class="body">
+        <div class="row hl"><div><div class="ttl">Độ phân giải</div><div class="sub">480 x 800 (cao nhất)</div></div></div>
+        <div class="row"><div><div class="ttl">Hướng màn hình</div><div class="sub">Dọc</div></div></div>
+        <div class="row"><div class="ttl">Bàn phím ảo</div><div class="toggle"></div></div>
+        <span class="pbtn" style="background:#e8711c">Chạy game</span></div>`,
+      tap: [40, 18],
+    },
+    {
+      title: "Android – Bước 5: Vào game và chơi",
+      text: "Bấm vào game để chạy và bắt đầu chơi. Chúc bạn chơi vui!",
+      screen: `<div class="gamescr"><div class="big">PVTK</div><div>480 x 800 · dọc</div>
         <div class="keypad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>`,
       tap: [50, 64],
     },
