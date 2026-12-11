@@ -40,7 +40,7 @@
   if (typeof TOOLS !== "undefined" && TOOLS.length) {
     $("#toolList").innerHTML = TOOLS.map((t) => `<article class="game"><div class="game-top">
       <div class="thumb">${esc(t.name.charAt(0))}</div><div><h3>${esc(t.name)}</h3><div class="ver">${esc(t.os)}</div></div></div>
-      <p>${esc(t.desc)}</p>${t.url ? `<div class="dl"><a class="btn ${t.os === "iPhone" ? "ipa" : "apk"}" href="${esc(t.url)}" target="_blank" rel="noopener nofollow">${esc(t.button || "Mở")}</a></div>` : ""}</article>`).join("");
+      <p>${esc(t.desc)}</p>${t.url ? `<div class="dl"><a class="btn ${t.os === "iPhone" ? "ipa" : "apk"}" href="${esc(t.url)}" target="_blank" rel="noopener nofollow">${esc(t.button || "Mở")}</a>${t.home ? `<a class="btn" style="background:#2a3260;color:#fff" href="${esc(t.home)}" target="_blank" rel="noopener">Trang chủ ↗</a>` : ""}</div>` : ""}</article>`).join("");
   } else $("#tools").hidden = true;
 
   /* ---------- trình phát video hướng dẫn ---------- */

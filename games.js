@@ -79,6 +79,7 @@ const TOOLS = [
     desc: "Cài IPA miễn phí bằng Apple ID, ngay trên iPhone (iOS 17.4+). Cài đủ 5 bản nhờ LiveContainer. Bấm để xem hướng dẫn tiếng Việt.",
     url: "huong-dan-ios.html#iloaderx",
     button: "Hướng dẫn iLoader X",
+    home: "https://iamgasgass.github.io/iLoaderX/",
   },
   {
     name: "Zeus",
@@ -86,6 +87,7 @@ const TOOLS = [
     desc: "Cài ứng dụng miễn phí, có kho IPA và zContainer (iOS 17+). Cài từ Safari hoặc a-Shell mini. zContainer: iOS 18 trở xuống dùng bản 1.1.1, iOS 26 trở lên dùng bản mới.",
     url: "huong-dan-ios.html#zeus",
     button: "Hướng dẫn Zeus",
+    home: "https://getzeus.app/vn/",
   },
   {
     name: "Chứng chỉ Apple",
