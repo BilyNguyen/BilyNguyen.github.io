@@ -7,6 +7,7 @@
 const SITE = {
   name: "Kho Game Mobile",
   slogan: "Tải game JAR · APK · IPA miễn phí — kèm video hướng dẫn cài đặt",
+  zeusUrl: "", // link tải / hướng dẫn Zeus bạn tin dùng (hiện ở trang huong-dan-ios.html)
   contact: "", // ví dụ: "https://facebook.com/tenban" hoặc "https://zalo.me/0123456789"
 };
 
@@ -21,6 +22,22 @@ const YOUTUBE = {
 
 /* jar / apk / ipa có thể là 1 link, hoặc danh sách nhiều bản: [{ label: "Bản 1", url: "..." }, ...] */
 const GAMES = [
+  {
+    name: "Phong Vân Truyền Kỳ Speed (IPA iPhone)",
+    version: "Speed + treo game + auto — 5 bản cài song song",
+    desc: "Bản IPA cho iPhone/iPad (iOS 10 trở lên), có sẵn tự động bấm và giữ game chạy nền. 5 bản khác Bundle ID, cài cùng lúc để chơi nhiều tài khoản. Cài bằng Zeus, SideStore hoặc chứng chỉ Apple.",
+    image: "",
+    jar: "",
+    apk: "",
+    ipa: [
+      { label: "Bản 1", url: "https://github.com/BilyNguyen/BilyNguyen.github.io/releases/download/ipa/pvtk-speed-1.ipa" },
+      { label: "Bản 2", url: "https://github.com/BilyNguyen/BilyNguyen.github.io/releases/download/ipa/pvtk-speed-2.ipa" },
+      { label: "Bản 3", url: "https://github.com/BilyNguyen/BilyNguyen.github.io/releases/download/ipa/pvtk-speed-3.ipa" },
+      { label: "Bản 4", url: "https://github.com/BilyNguyen/BilyNguyen.github.io/releases/download/ipa/pvtk-speed-4.ipa" },
+      { label: "Bản 5", url: "https://github.com/BilyNguyen/BilyNguyen.github.io/releases/download/ipa/pvtk-speed-5.ipa" },
+    ],
+    size: { ipa: "36 MB / bản" },
+  },
   {
     name: "Phong Vân Truyền Kỳ V35 Speed (APK)",
     version: "V35 Speed — 5 bản cài song song",
@@ -51,6 +68,27 @@ const GAMES = [
 
 /* Công cụ hỗ trợ: hiện ở mục "Công cụ cần có" */
 const TOOLS = [
+  {
+    name: "SideStore",
+    os: "iPhone",
+    desc: "Cài IPA miễn phí bằng Apple ID. Làm mới 7 ngày/lần, tối đa 3 app. Bấm để xem hướng dẫn cài và dùng.",
+    url: "huong-dan-ios.html#sidestore",
+    button: "Hướng dẫn SideStore",
+  },
+  {
+    name: "Zeus",
+    os: "iPhone",
+    desc: "App ký và cài IPA ngay trên iPhone bằng chứng chỉ. Bấm để xem hướng dẫn.",
+    url: "huong-dan-ios.html#zeus",
+    button: "Hướng dẫn Zeus",
+  },
+  {
+    name: "Chứng chỉ Apple",
+    os: "iPhone",
+    desc: "Mua chứng chỉ để cài IPA dùng lâu dài, không phải làm mới 7 ngày. Bấm để xem cách mua và sử dụng.",
+    url: "huong-dan-ios.html#chung-chi",
+    button: "Hướng dẫn chứng chỉ",
+  },
   {
     name: "Taskbar",
     os: "Android",

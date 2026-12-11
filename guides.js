@@ -186,7 +186,7 @@ const GUIDES = {
     },
     {
       title: "Có 3 cách cài file IPA",
-      text: "Cách 1: <b>SideStore</b>, miễn phí, dùng Apple ID, làm mới mỗi 7 ngày. Cách 2: app ký như <b>Zeus</b>. Cách 3: <b>mua chứng chỉ</b>, dùng lâu, không phải làm mới.",
+      text: "Cách 1: <b>SideStore</b>, miễn phí, làm mới mỗi 7 ngày, chỉ cài được 2 bản game. Cách 2 và 3: <b>Zeus + chứng chỉ</b>, dùng lâu và cài đủ <b>5 bản</b>. Hướng dẫn chi tiết từng cách có ở mục <b>Công cụ cần có</b>.",
       screen: `${sb("ios")}<div class="appbar">Chọn cách cài</div><div class="body">
         <div class="row">${ico("SS", "#7a4cff")}<div><div class="ttl">SideStore</div><div class="sub">Miễn phí · 7 ngày · tối đa 3 app</div></div></div>
         <div class="row">${ico("Z", "#111")}<div><div class="ttl">Zeus (app ký)</div><div class="sub">Ký và cài IPA trên máy</div></div></div>
