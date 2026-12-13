@@ -4,7 +4,24 @@ on:
     branches: [ claude/tweak-build ]
   workflow_dispatch: {}
 jobs:
-  probe:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "ubuntu runner OK"; uname -a
+      - uses: actions/checkout@v4
+      - name: Setup Theos
+        uses: Randomblock1/theos-action@v1
+      - name: Build
+        run: |
+          cd tweak
+          make clean || true
+          make
+      - name: Collect dylib
+        run: |
+          mkdir -p out
+          find tweak/.theos -name '*.dylib' -exec cp {} out/ \; || true
+          ls -la out || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PVTKAuto-dylib
+          path: out/*.dylib
+          if-no-files-found: error
