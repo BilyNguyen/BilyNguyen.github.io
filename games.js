@@ -29,6 +29,22 @@ const YOUTUBE = {
 /* jar / apk / ipa có thể là 1 link, hoặc danh sách nhiều bản: [{ label: "Bản 1", url: "..." }, ...] */
 const GAMES = [
   {
+    name: "Phong Vân Truyền Kỳ Bản 1 (Không Speed) — IPA iPhone",
+    version: "Phiên bản 1.0 — Không Speed — 5 bản cài song song",
+    desc: "Bản IPA Phong Vân Truyền Kỳ bản 1, KHÔNG có Speed, cho iPhone/iPad (iOS 10 trở lên), có sẵn tự động bấm và giữ game chạy nền. 5 bản khác Bundle ID, cài cùng lúc để chơi nhiều tài khoản. Cài bằng iLoader X, Zeus hoặc chứng chỉ Apple.",
+    image: "",
+    jar: "",
+    apk: "",
+    ipa: [
+      { label: "Bản 1", url: "file-game/pvtk1-1.ipa" },
+      { label: "Bản 2", url: "file-game/pvtk1-2.ipa" },
+      { label: "Bản 3", url: "file-game/pvtk1-3.ipa" },
+      { label: "Bản 4", url: "file-game/pvtk1-4.ipa" },
+      { label: "Bản 5", url: "file-game/pvtk1-5.ipa" },
+    ],
+    size: { ipa: "36 MB / bản" },
+  },
+  {
     name: "Phong Vân Truyền Kỳ 2 (IPA iPhone)",
     version: "Phiên bản 2.0 — 5 bản cài song song",
     desc: "Bản IPA Phong Vân Truyền Kỳ 2 cho iPhone/iPad (iOS 15 trở lên), có sẵn tự động bấm và giữ game chạy nền. 5 bản khác Bundle ID, cài cùng lúc để chơi nhiều tài khoản. Cài bằng iLoader X, Zeus hoặc chứng chỉ Apple.",
