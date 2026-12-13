@@ -1,0 +1,1 @@
+{ Filter = { Bundles = ( "vn.cmn.pvtk1", "vn.cmn.pvtk11", "vn.cmn.pvtk12", "vn.cmn.pvtk13", "vn.cmn.pvtk14", "vn.cmn.pvtk15", "vn.cmn.pvtk" ); Executables = ( "TheWorld_appstore" ); }; }
