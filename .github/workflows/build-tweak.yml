@@ -17,6 +17,21 @@ jobs:
           cd tweak
           make clean || true
           make
+      - name: Ad-hoc sign PVTKManHinh
+        run: |
+          LDID="$(command -v ldid || echo "$THEOS/bin/ldid")"
+          echo "ldid=$LDID"; "$LDID" -S sign/PVTKManHinh.dylib || { curl -fsSL -o /tmp/ldid https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_linux_x86_64 && chmod +x /tmp/ldid && /tmp/ldid -S sign/PVTKManHinh.dylib; }
+          cp sign/PVTKManHinh.dylib PVTKManHinh-signed.dylib
+          python3 - <<'PY'
+import struct
+d=open('PVTKManHinh-signed.dylib','rb').read()
+nc=struct.unpack_from('<I',d,16)[0];o=32;sig=False
+for _ in range(nc):
+    c,ss=struct.unpack_from('<II',d,o)
+    if c==0x1d: sig=True
+    o+=ss
+print("has CODE_SIGNATURE now:",sig)
+PY
       - name: Publish dylib to artifact branch
         run: |
           DY="$(find tweak/.theos -name '*.dylib' | head -1)"
@@ -24,6 +39,6 @@ jobs:
           cp "$DY" PVTKSaveLogin.dylib
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f PVTKSaveLogin.dylib
+          git add -f PVTKSaveLogin.dylib PVTKManHinh-signed.dylib
           git commit -m "ci: PVTKAuto.dylib build [skip ci]"
           git push -f origin HEAD:tweak-artifact
