@@ -20,12 +20,14 @@ jobs:
           cd ..
           DY="$(find tweak/.theos -name '*.dylib' | head -1)"
           cp "$DY" PVTKSaveLogin.dylib
-      - name: Ad-hoc sign PVTKManHinh
+      - name: Build ldid and sign PVTKManHinh
         run: |
           set -e
-          LDID="$THEOS/bin/ldid"
-          if [ ! -x "$LDID" ]; then LDID="$(command -v ldid || true)"; fi
-          echo "using ldid: $LDID"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libssl-dev clang make git pkg-config
+          git clone --depth 1 https://github.com/ProcursusTeam/ldid /tmp/ldid
+          make -C /tmp/ldid -j4 LIBCRYPTO_LIBS="-lcrypto"
+          LDID=/tmp/ldid/ldid
           "$LDID" -S sign/PVTKManHinh.dylib
           cp sign/PVTKManHinh.dylib PVTKManHinh-signed.dylib
           ls -la PVTKManHinh-signed.dylib
