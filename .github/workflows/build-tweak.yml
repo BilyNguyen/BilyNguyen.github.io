@@ -12,33 +12,27 @@ jobs:
       - uses: actions/checkout@v4
       - name: Setup Theos
         uses: Randomblock1/theos-action@v1
-      - name: Build
+      - name: Build tweak
         run: |
           cd tweak
           make clean || true
           make
+          cd ..
+          DY="$(find tweak/.theos -name '*.dylib' | head -1)"
+          cp "$DY" PVTKSaveLogin.dylib
       - name: Ad-hoc sign PVTKManHinh
         run: |
-          LDID="$(command -v ldid || echo "$THEOS/bin/ldid")"
-          echo "ldid=$LDID"; "$LDID" -S sign/PVTKManHinh.dylib || { curl -fsSL -o /tmp/ldid https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_linux_x86_64 && chmod +x /tmp/ldid && /tmp/ldid -S sign/PVTKManHinh.dylib; }
+          set -e
+          LDID="$THEOS/bin/ldid"
+          if [ ! -x "$LDID" ]; then LDID="$(command -v ldid || true)"; fi
+          echo "using ldid: $LDID"
+          "$LDID" -S sign/PVTKManHinh.dylib
           cp sign/PVTKManHinh.dylib PVTKManHinh-signed.dylib
-          python3 - <<'PY'
-import struct
-d=open('PVTKManHinh-signed.dylib','rb').read()
-nc=struct.unpack_from('<I',d,16)[0];o=32;sig=False
-for _ in range(nc):
-    c,ss=struct.unpack_from('<II',d,o)
-    if c==0x1d: sig=True
-    o+=ss
-print("has CODE_SIGNATURE now:",sig)
-PY
-      - name: Publish dylib to artifact branch
+          ls -la PVTKManHinh-signed.dylib
+      - name: Publish to artifact branch
         run: |
-          DY="$(find tweak/.theos -name '*.dylib' | head -1)"
-          echo "built: $DY"; ls -la "$DY"
-          cp "$DY" PVTKSaveLogin.dylib
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f PVTKSaveLogin.dylib PVTKManHinh-signed.dylib
-          git commit -m "ci: PVTKAuto.dylib build [skip ci]"
+          git commit -m "ci: build + signed dylibs [skip ci]"
           git push -f origin HEAD:tweak-artifact
