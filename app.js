@@ -12,10 +12,10 @@
   if (SITE.contact) $("#contact").innerHTML = `Liên hệ / báo lỗi: <a href="${esc(SITE.contact)}" target="_blank" rel="noopener">${esc(SITE.contact)}</a>`;
 
   /* ---------- danh sách game ---------- */
-  function renderGames(q = "") {
+  function renderGames(q = "", series = "", target = "") {
     q = q.trim().toLowerCase();
-    const list = GAMES.filter((g) => !q || g.name.toLowerCase().includes(q));
-    $("#gameList").innerHTML = list.length
+    const list = GAMES.filter((g) => (!q || g.name.toLowerCase().includes(q)) && (!series || String(g.series) === series));
+    $(target).innerHTML = list.length
       ? list.map((g) => {
           const thumb = g.image
             ? `<img class="thumb" src="${esc(g.image)}" alt="">`
@@ -34,8 +34,9 @@
         }).join("")
       : `<p class="empty">Không tìm thấy game.</p>`;
   }
-  $("#search").addEventListener("input", (e) => renderGames(e.target.value));
-  renderGames();
+  const runAll = (q) => { renderGames(q, "1", "#gameList1"); renderGames(q, "2", "#gameList2"); };
+  $("#search").addEventListener("input", (e) => runAll(e.target.value));
+  runAll("");
 
   /* ---------- công cụ hỗ trợ ---------- */
   if (typeof TOOLS !== "undefined" && TOOLS.length) {
