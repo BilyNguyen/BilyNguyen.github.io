@@ -151,7 +151,7 @@ const TOOLS = [
   {
     name: "Chơi Game Tuổi Thơ",
     os: "iPhone & Android",
-    desc: "Ứng dụng giả lập Game Java J2ME để chơi file JAR. Có trên App Store (iPhone) và CH Play (Android): tìm đúng tên “Chơi Game Tuổi Thơ” rồi tải về. Để màn hình 480 x 800, dọc.",
+    desc: "Giả lập Game Java J2ME để chơi file JAR, có trên App Store (iPhone) và CH Play (Android). Chơi 1 lúc 5 nhân vật trên app, có thể treo game. Để màn hình 480 x 800, dọc. Xem video cài đặt bên dưới.",
     url: "",
     button: "",
   },

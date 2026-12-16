@@ -174,7 +174,8 @@ nav{display:flex;white-space:nowrap}
 .gsec-head h2{margin:0;font-size:28px}
 .chans{display:flex;flex-wrap:wrap;gap:8px}
 .chans .soc{font-size:14px}
-.soc.home{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.soc.home{background:transparent;color:var(--text);border:2px solid var(--acc)}
+.soc.home:hover{background:rgba(255,181,71,.12)}
 .helplinks{color:var(--muted);font-size:15px;margin:22px 0 0}
 .app-card{max-width:620px}
 .storelist{margin:0;padding-left:18px;color:var(--muted);line-height:1.8}
@@ -182,3 +183,6 @@ nav{display:flex;white-space:nowrap}
 .share p{color:var(--muted);max-width:640px;margin:8px auto}
 .sharelink a{font-weight:700;word-break:break-all}
 .flinks{margin:4px 0}
+
+.vidwrap{margin:18px 0 0;text-align:center}
+.vidwrap video{width:100%;max-width:360px;border-radius:14px;background:#000;display:block;margin:0 auto}
