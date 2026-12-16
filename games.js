@@ -5,9 +5,9 @@
    ========================================================= */
 
 const SITE = {
-  name: "Phong Vân Truyền Kỳ CMN",
+  name: "Hướng dẫn tải game PVTK của NPH CMN",
   tagline: "Chính thống của NPH Game CMN",
-  slogan: "Trang tải game chính thống của NPH Game CMN — JAR · APK · IPA miễn phí, kèm video hướng dẫn cài đặt",
+  slogan: "Chỗ tải chính thức Phong Vân Truyền Kỳ 1 và 2 — IPA · APK · JAR, kèm video hướng dẫn cài đặt",
   zeusUrl: "https://getzeus.app/vn/", // link tải / hướng dẫn Zeus bạn tin dùng (hiện ở trang huong-dan-ios.html)
   contact: "", // ví dụ: "https://facebook.com/tenban" hoặc "https://zalo.me/0123456789"
 };
@@ -30,7 +30,8 @@ const YOUTUBE = {
 const GAMES = [
   {
     name: "Phong Vân Truyền Kỳ Bản 1 (Không Speed) — IPA iPhone",
-    version: "Phiên bản 1.0 — Không Speed — 5 bản cài song song",
+    series: 1,
+    version: "1.0 — Không Speed — 5 bản cài song song",
     desc: "Bản IPA Phong Vân Truyền Kỳ bản 1, KHÔNG có Speed, cho iPhone/iPad (iOS 10 trở lên), có sẵn tự động bấm và giữ game chạy nền. 5 bản khác Bundle ID, cài cùng lúc để chơi nhiều tài khoản. Cài bằng iLoader X, Zeus hoặc chứng chỉ Apple.",
     image: "",
     jar: "",
@@ -46,7 +47,8 @@ const GAMES = [
   },
   {
     name: "Phong Vân Truyền Kỳ 2 (IPA iPhone)",
-    version: "Phiên bản 2.0 — 5 bản cài song song",
+    series: 2,
+    version: "2.0 — 5 bản cài song song",
     desc: "Bản IPA Phong Vân Truyền Kỳ 2 cho iPhone/iPad (iOS 15 trở lên), có sẵn tự động bấm và giữ game chạy nền. 5 bản khác Bundle ID, cài cùng lúc để chơi nhiều tài khoản. Cài bằng iLoader X, Zeus hoặc chứng chỉ Apple.",
     image: "",
     jar: "",
@@ -62,6 +64,7 @@ const GAMES = [
   },
   {
     name: "Phong Vân Truyền Kỳ Speed (IPA iPhone)",
+    series: 1,
     version: "Speed + treo game + auto — 5 bản cài song song",
     desc: "Bản IPA cho iPhone/iPad (iOS 10 trở lên), có sẵn tự động bấm và giữ game chạy nền. 5 bản khác Bundle ID, cài cùng lúc để chơi nhiều tài khoản. Cài bằng iLoader X, Zeus hoặc chứng chỉ Apple.",
     image: "",
@@ -78,6 +81,7 @@ const GAMES = [
   },
   {
     name: "Phong Vân Truyền Kỳ V35 Speed (APK)",
+    series: 1,
     version: "V35 Speed — 5 bản cài song song",
     desc: "Bản APK cho Android. Có 5 bản khác tên gói, cài cùng lúc được để chơi nhiều tài khoản. Máy đời cao nên cài trong Virtual Master (Android 7.1.2) — xem video số 2.",
     image: "",
@@ -94,8 +98,9 @@ const GAMES = [
   },
   {
     name: "Phong Vân Truyền Kỳ V36",
+    series: 1,
     version: "V36 Online + Speed + BQ quái (mới)",
-    desc: "Bản JAR chơi trên iPhone (CoffeeCat / Manic EMU) và Android (giả lập J2ME trên CH Play). Nên để màn hình 480 x 800, dọc. Xem video hướng dẫn số 1.",
+    desc: "Bản JAR, chơi bằng ứng dụng “Chơi Game Tuổi Thơ” (có trên App Store và CH Play). Nên để màn hình 480 x 800, dọc. Xem video hướng dẫn số 1.",
     image: "",
     jar: "file-game/pvtk-v36.jar",
     apk: "",
@@ -151,10 +156,10 @@ const TOOLS = [
     button: "Hướng dẫn cài JAR (Android)",
   },
   {
-    name: "CoffeeCat / Manic EMU",
-    os: "iPhone",
-    desc: "Giả lập để chơi file JAR trên iPhone. Mở App Store, tìm và tải 1 trong 2 app. Để màn hình 480 x 800, dọc.",
-    url: "huong-dan-jar.html#iphone",
-    button: "Hướng dẫn cài JAR (iPhone)",
+    name: "Chơi Game Tuổi Thơ",
+    os: "iPhone & Android",
+    desc: "Ứng dụng giả lập Game Java J2ME để chơi file JAR. Có trên App Store (iPhone) và CH Play (Android): tìm đúng tên “Chơi Game Tuổi Thơ” rồi tải về. Để màn hình 480 x 800, dọc.",
+    url: "",
+    button: "",
   },
 ];

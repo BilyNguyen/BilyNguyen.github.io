@@ -12,10 +12,9 @@ const GUIDES = {
     /* ---------- iPhone ---------- */
     {
       title: "iPhone – Bước 1: Tải app giả lập",
-      text: "Mở <b>App Store</b>, tìm <b>CoffeeCat</b> hoặc <b>Manic EMU</b>. Chỉ cần tải <b>một trong hai</b> app về máy.",
+      text: "Mở <b>App Store</b>, tìm <b>Chơi Game Tuổi Thơ</b>. Tải app về máy là đủ.",
       screen: `${sb("ios")}<div class="appbar">🔍 App Store</div><div class="body">
-        <div class="row">${ico("☕", "#8b5a2b")}<div><div class="ttl">CoffeeCat</div><div class="sub">Giả lập game Java</div></div><span class="hl" style="margin-left:auto;background:#e9ebf3;color:#3a6df0;border-radius:12px;padding:3px 10px;font-weight:800">NHẬN</span></div>
-        <div class="row">${ico("ME", "#e0245e")}<div><div class="ttl">Manic EMU</div><div class="sub">Giả lập nhiều hệ máy</div></div><span style="margin-left:auto;background:#e9ebf3;color:#3a6df0;border-radius:12px;padding:3px 10px;font-weight:800">NHẬN</span></div>
+        <div class="row">${ico("🎮", "#2d8a4e")}<div><div class="ttl">Chơi Game Tuổi Thơ</div><div class="sub">Giả lập Game Java J2ME · App Store &amp; CH Play</div></div></div>
         <div class="note">Chỉ cần cài 1 trong 2 app.</div></div>`,
       tap: [83, 18],
     },
@@ -30,8 +29,8 @@ const GUIDES = {
     },
     {
       title: "iPhone – Bước 3: Mở app giả lập để cài game",
-      text: "Mở <b>CoffeeCat</b> hoặc <b>Manic EMU</b>, bấm <b>dấu cộng</b> để thêm game, vào <b>Tệp › Tải về</b> và chọn file <b>.jar</b> vừa tải.",
-      screen: `${sb("ios")}<div class="appbar">CoffeeCat <span class="hl" style="margin-left:auto;font-size:18px;color:#3a6df0">＋</span></div><div class="body">
+      text: "Mở <b>Chơi Game Tuổi Thơ</b>, bấm <b>dấu cộng</b> để thêm game, vào <b>Tệp › Tải về</b> và chọn file <b>.jar</b> vừa tải.",
+      screen: `${sb("ios")}<div class="appbar">Chơi Game Tuổi Thơ <span class="hl" style="margin-left:auto;font-size:18px;color:#3a6df0">＋</span></div><div class="body">
         <div class="row">${ico("📁", "#888")}<div><div class="ttl">Tệp › Tải về</div><div class="sub">Chọn file game</div></div></div>
         <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">pvtk-v36.jar</div><div class="sub">22 MB</div></div></div></div>`,
       tap: [86, 14],
