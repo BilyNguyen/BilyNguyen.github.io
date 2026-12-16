@@ -149,13 +149,6 @@ const TOOLS = [
     button: "Mở CH Play",
   },
   {
-    name: "Giả lập J2ME (Android)",
-    os: "Android",
-    desc: "Lên CH Play tìm “J2ME”: có rất nhiều app giả lập file JAR (ví dụ J2ME Loader), tải 1 app bất kỳ. Để màn hình 480 x 800, dọc.",
-    url: "huong-dan-jar.html#android",
-    button: "Hướng dẫn cài JAR (Android)",
-  },
-  {
     name: "Chơi Game Tuổi Thơ",
     os: "iPhone & Android",
     desc: "Ứng dụng giả lập Game Java J2ME để chơi file JAR. Có trên App Store (iPhone) và CH Play (Android): tìm đúng tên “Chơi Game Tuổi Thơ” rồi tải về. Để màn hình 480 x 800, dọc.",
