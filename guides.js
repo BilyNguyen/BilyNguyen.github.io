@@ -15,7 +15,7 @@ const GUIDES = {
       text: "Mở <b>App Store</b>, tìm <b>Chơi Game Tuổi Thơ</b>. Tải app về máy là đủ.",
       screen: `${sb("ios")}<div class="appbar">🔍 App Store</div><div class="body">
         <div class="row">${ico("🎮", "#2d8a4e")}<div><div class="ttl">Chơi Game Tuổi Thơ</div><div class="sub">Giả lập Game Java J2ME · App Store &amp; CH Play</div></div></div>
-        <div class="note">Chỉ cần cài 1 trong 2 app.</div></div>`,
+        <div class="note">Biểu tượng tay cầm màu xanh lá.</div></div>`,
       tap: [83, 18],
     },
     {
@@ -53,11 +53,10 @@ const GUIDES = {
     },
     /* ---------- Android ---------- */
     {
-      title: "Android – Bước 1: Tải app giả lập J2ME",
-      text: "Mở <b>CH Play</b>, gõ tìm <b>J2ME</b>. Có rất nhiều app giả lập file JAR, ví dụ <b>J2ME Loader</b>. Bạn tải và cài một app bất kỳ.",
-      screen: `${sb("and")}<div class="appbar">🔍 J2ME</div><div class="body">
-        <div class="row hl">${ico("J2", "#e8711c")}<div><div class="ttl">J2ME Loader</div><div class="sub">Giả lập Java ME</div></div></div>
-        <div class="row">${ico("J", "#2b7de9")}<div><div class="ttl">Giả lập J2ME khác…</div><div class="sub">Nhiều lựa chọn</div></div></div>
+      title: "Android – Bước 1: Tải app Chơi Game Tuổi Thơ",
+      text: "Mở <b>CH Play</b>, tìm <b>Chơi Game Tuổi Thơ</b> (nhà phát triển <b>T & D Games</b>, biểu tượng tay cầm màu xanh lá) và bấm <b>Cài đặt</b>.",
+      screen: `${sb("and")}<div class="appbar">🔍 Chơi Game Tuổi Thơ</div><div class="body">
+        <div class="row hl">${ico("🎮", "#2d8a4e")}<div><div class="ttl">Chơi Game Tuổi Thơ</div><div class="sub">T & D Games</div></div></div>
         <span class="pbtn" style="background:#01875f">Cài đặt</span></div>`,
       tap: [40, 18],
     },
@@ -70,8 +69,8 @@ const GUIDES = {
     },
     {
       title: "Android – Bước 3: Mở app giả lập để cài game",
-      text: "Mở app giả lập vừa cài, bấm <b>dấu cộng</b>, vào thư mục <b>Download</b> và chọn file <b>.jar</b>.",
-      screen: `${sb("and")}<div class="appbar" style="background:#e8711c;color:#fff">J2ME Loader</div><div class="body">
+      text: "Mở <b>Chơi Game Tuổi Thơ</b>, bấm <b>dấu cộng</b>, vào thư mục <b>Download</b> và chọn file <b>.jar</b>.",
+      screen: `${sb("and")}<div class="appbar" style="background:#2d8a4e;color:#fff">Chơi Game Tuổi Thơ</div><div class="body">
         <div class="row">${ico("📁", "#888")}<div><div class="ttl">Download</div><div class="sub">Thư mục</div></div></div>
         <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">pvtk-v36.jar</div><div class="sub">22 MB</div></div></div>
         </div><div style="position:absolute;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#e8711c;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700">+</div>`,

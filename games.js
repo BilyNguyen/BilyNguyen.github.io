@@ -152,7 +152,9 @@ const TOOLS = [
     name: "Chơi Game Tuổi Thơ",
     os: "iPhone & Android",
     desc: "Giả lập Game Java J2ME để chơi file JAR, có trên App Store (iPhone) và CH Play (Android). Chơi 1 lúc 5 nhân vật trên app, có thể treo game. Để màn hình 480 x 800, dọc. Xem video cài đặt bên dưới.",
-    url: "",
-    button: "",
+    links: [
+      { os: "iPhone", label: "App Store (iPhone)", url: "https://apps.apple.com/vn/app/id6834292145" },
+      { os: "Android", label: "CH Play (Android)", url: "https://play.google.com/store/apps/details?id=com.tuoitho.choigame" },
+    ],
   },
 ];

@@ -186,3 +186,7 @@ nav{display:flex;white-space:nowrap}
 
 .vidwrap{margin:18px 0 0;text-align:center}
 .vidwrap video{width:100%;max-width:360px;border-radius:14px;background:#000;display:block;margin:0 auto}
+.appshot{margin:10px 0 4px;max-width:260px}
+.appshot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.appshot figcaption{font-size:12px;color:var(--muted,#9aa3b5);margin-top:4px;text-align:center}
+.appshots{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
