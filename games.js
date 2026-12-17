@@ -56,9 +56,9 @@ const GAMES = [
     ipa: [
       { label: "Bản 1", url: "file-game/pvtk2-1.ipa?v=3" },
       { label: "Bản 2", url: "file-game/pvtk2-2.ipa?v=3" },
-      { label: "Bản 3", url: "file-game/pvtk2-3.ipa" },
-      { label: "Bản 4", url: "file-game/pvtk2-4.ipa" },
-      { label: "Bản 5", url: "file-game/pvtk2-5.ipa" },
+      { label: "Bản 3", url: "file-game/pvtk2-3.ipa?v=3" },
+      { label: "Bản 4", url: "file-game/pvtk2-4.ipa?v=3" },
+      { label: "Bản 5", url: "file-game/pvtk2-5.ipa?v=3" },
     ],
     size: { ipa: "52 MB / bản" },
   },
