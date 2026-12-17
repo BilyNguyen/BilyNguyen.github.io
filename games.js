@@ -107,6 +107,23 @@ const GAMES = [
     ipa: "",
     size: { jar: "22 MB" },
   },
+  {
+    name: "Phong Vân Truyền Kỳ 2 (APK Android)",
+    series: 2,
+    version: "2.0 — 5 bản cài song song",
+    desc: "Bản APK cho Android. Có 5 bản khác tên gói, cài cùng lúc được để chơi nhiều tài khoản. Nếu máy báo không cài được, thử cài trong Virtual Master (Android 7.1.2) — xem video số 2.",
+    image: "",
+    jar: "",
+    apk: [
+      { label: "Bản 1", url: "file-game/pvtk2-apk-1.apk" },
+      { label: "Bản 2", url: "file-game/pvtk2-apk-2.apk" },
+      { label: "Bản 3", url: "file-game/pvtk2-apk-3.apk" },
+      { label: "Bản 4", url: "file-game/pvtk2-apk-4.apk" },
+      { label: "Bản 5", url: "file-game/pvtk2-apk-5.apk" },
+    ],
+    ipa: "",
+    size: { apk: "48 MB / bản" },
+  },
 ];
 
 /* Công cụ hỗ trợ: hiện ở mục "Công cụ cần có" */
