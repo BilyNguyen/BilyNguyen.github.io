@@ -54,7 +54,7 @@ const GAMES = [
     jar: "",
     apk: "",
     ipa: [
-      { label: "Bản 1", url: "file-game/pvtk2-1.ipa" },
+      { label: "Bản 1", url: "file-game/pvtk2-1.ipa?v=2" },
       { label: "Bản 2", url: "file-game/pvtk2-2.ipa" },
       { label: "Bản 3", url: "file-game/pvtk2-3.ipa" },
       { label: "Bản 4", url: "file-game/pvtk2-4.ipa" },
