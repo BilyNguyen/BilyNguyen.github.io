@@ -113,7 +113,7 @@ const GAMES = [
     version: "V35 — Không Speed",
     desc: "Bản JAR, chơi bằng ứng dụng “Chơi Game Tuổi Thơ” (có trên App Store và CH Play). Nên để màn hình 480 x 800, dọc. Xem video hướng dẫn số 1.",
     image: "",
-    jar: "file-game/pvtk-v35-khong-speed.jar",
+    jar: "file-game/pvtk-v35-khong-speed.jar?v=2",
     apk: "",
     ipa: "",
     size: { jar: "23 MB" },
