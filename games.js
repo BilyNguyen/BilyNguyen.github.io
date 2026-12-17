@@ -108,6 +108,17 @@ const GAMES = [
     size: { jar: "23 MB" },
   },
   {
+    name: "Phong Vân Truyền Kỳ V35 Không Speed (JAR)",
+    series: 1,
+    version: "V35 — Không Speed",
+    desc: "Bản JAR, chơi bằng ứng dụng “Chơi Game Tuổi Thơ” (có trên App Store và CH Play). Nên để màn hình 480 x 800, dọc. Xem video hướng dẫn số 1.",
+    image: "",
+    jar: "file-game/pvtk-v35-khong-speed.jar",
+    apk: "",
+    ipa: "",
+    size: { jar: "23 MB" },
+  },
+  {
     name: "Phong Vân Truyền Kỳ 2 (APK Android)",
     series: 2,
     version: "2.0 — 5 bản cài song song",
