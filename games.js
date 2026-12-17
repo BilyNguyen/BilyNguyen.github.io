@@ -131,7 +131,7 @@ const TOOLS = [
   {
     name: "iLoader X",
     os: "iPhone",
-    desc: "Cài IPA miễn phí bằng Apple ID, ngay trên iPhone (iOS 17.4+). Cài đủ 5 bản nhờ LiveContainer. Bấm để xem hướng dẫn tiếng Việt.",
+    desc: "Cài IPA miễn phí bằng Apple ID, ngay trên iPhone (iOS 17.4+). Cài đủ 5 bản nhờ LiveContainer. Bấm để xem hướng dẫn tiếng Việt. Hãy dùng ChatGPT, Claude AI hoặc YouTube để có hướng dẫn chi tiết nhất.",
     url: "huong-dan-ios.html#iloaderx",
     button: "Hướng dẫn iLoader X",
     home: "https://iamgasgass.github.io/iLoaderX/",
@@ -139,7 +139,7 @@ const TOOLS = [
   {
     name: "Zeus",
     os: "iPhone",
-    desc: "Cài ứng dụng miễn phí, có kho IPA và zContainer (iOS 17+). Cài từ Safari hoặc a-Shell mini. zContainer: iOS 18 trở xuống dùng bản 1.1.1, iOS 26 trở lên dùng bản mới.",
+    desc: "Cài ứng dụng miễn phí, có kho IPA và zContainer (iOS 17+). Cài từ Safari hoặc a-Shell mini. zContainer: iOS 18 trở xuống dùng bản 1.1.1, iOS 26 trở lên dùng bản mới. Hãy dùng ChatGPT, Claude AI hoặc YouTube để có hướng dẫn chi tiết nhất.",
     url: "huong-dan-ios.html#zeus",
     button: "Hướng dẫn Zeus",
     home: "https://getzeus.app/vn/",
@@ -147,7 +147,7 @@ const TOOLS = [
   {
     name: "Chứng chỉ Apple",
     os: "iPhone",
-    desc: "Mua chứng chỉ để cài IPA dùng lâu dài, không phải làm mới 7 ngày. Bấm để xem cách mua và sử dụng.",
+    desc: "Mua chứng chỉ để cài IPA dùng lâu dài, không phải làm mới 7 ngày. Bấm để xem cách mua và sử dụng. Tải chứng chỉ cài Free ở khoindvn.io.vn. Chưa hiểu? Lên YouTube gõ “cài chứng chỉ free khoindvn”. Hãy dùng ChatGPT, Claude AI hoặc YouTube để có hướng dẫn chi tiết nhất.",
     url: "huong-dan-ios.html#chung-chi",
     button: "Hướng dẫn chứng chỉ",
   },
