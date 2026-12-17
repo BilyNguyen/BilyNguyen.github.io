@@ -22,7 +22,7 @@ const GUIDES = {
       title: "iPhone – Bước 2: Tải file JAR từ trang web",
       text: "Mở <b>Safari</b>, vào trang web, chọn game và bấm <b>Tải JAR</b>. Chọn <b>Tải về</b> để lưu file vào app <b>Tệp</b> trên máy.",
       screen: site("ios", `${gameRow}
-        <span class="pbtn hl" style="background:#ff7a59">Tải JAR · 22 MB</span>
+        <span class="pbtn hl" style="background:#ff7a59">Tải JAR · 23 MB</span>
         <div class="dim"></div><div class="dialog"><div class="ttl">Bạn có muốn tải về “pvtk-v35.jar”?</div>
         <div class="dbtns"><span style="color:#999">Xem</span><span class="hl">Tải về</span></div></div>`),
       tap: [80, 50],
@@ -32,7 +32,7 @@ const GUIDES = {
       text: "Mở <b>Chơi Game Tuổi Thơ</b>, bấm <b>dấu cộng</b> để thêm game, vào <b>Tệp › Tải về</b> và chọn file <b>.jar</b> vừa tải.",
       screen: `${sb("ios")}<div class="appbar">Chơi Game Tuổi Thơ <span class="hl" style="margin-left:auto;font-size:18px;color:#3a6df0">＋</span></div><div class="body">
         <div class="row">${ico("📁", "#888")}<div><div class="ttl">Tệp › Tải về</div><div class="sub">Chọn file game</div></div></div>
-        <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">pvtk-v35.jar</div><div class="sub">22 MB</div></div></div></div>`,
+        <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">pvtk-v35.jar</div><div class="sub">23 MB</div></div></div></div>`,
       tap: [86, 14],
     },
     {
@@ -64,7 +64,7 @@ const GUIDES = {
       title: "Android – Bước 2: Tải file JAR từ trang web",
       text: "Mở <b>Chrome</b>, vào trang web, chọn game và bấm <b>Tải JAR</b>. File sẽ được lưu trong thư mục <b>Download</b>.",
       screen: site("and", `${gameRow}
-        <span class="pbtn hl" style="background:#ff7a59">Tải JAR · 22 MB</span>`),
+        <span class="pbtn hl" style="background:#ff7a59">Tải JAR · 23 MB</span>`),
       tap: [50, 37],
     },
     {
@@ -72,7 +72,7 @@ const GUIDES = {
       text: "Mở <b>Chơi Game Tuổi Thơ</b>, bấm <b>dấu cộng</b>, vào thư mục <b>Download</b> và chọn file <b>.jar</b>.",
       screen: `${sb("and")}<div class="appbar" style="background:#2d8a4e;color:#fff">Chơi Game Tuổi Thơ</div><div class="body">
         <div class="row">${ico("📁", "#888")}<div><div class="ttl">Download</div><div class="sub">Thư mục</div></div></div>
-        <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">pvtk-v35.jar</div><div class="sub">22 MB</div></div></div>
+        <div class="row hl">${ico("JAR", "#ff7a59")}<div><div class="ttl">pvtk-v35.jar</div><div class="sub">23 MB</div></div></div>
         </div><div style="position:absolute;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#e8711c;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700">+</div>`,
       tap: [42, 33],
     },

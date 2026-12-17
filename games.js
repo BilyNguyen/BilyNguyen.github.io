@@ -105,7 +105,7 @@ const GAMES = [
     jar: "file-game/pvtk-v35.jar",
     apk: "",
     ipa: "",
-    size: { jar: "22 MB" },
+    size: { jar: "23 MB" },
   },
   {
     name: "Phong Vân Truyền Kỳ 2 (APK Android)",
