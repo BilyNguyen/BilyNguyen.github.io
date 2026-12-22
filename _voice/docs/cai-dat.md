@@ -9,6 +9,8 @@ Chọn gói miễn phí ở cả hai dịch vụ. Không dán API secret vào ch
 
 ## 2. Supabase
 
+Project `pvtk-voice` (mã `oplkwvxjghtdlzxogcvw`, Singapore, gói Free) đã được tạo, đã cài cơ sở dữ liệu và hai Edge Function ngày 2026-12-23. Chỉ còn bước 3 là nhập secret. Bước 1 và 2 dùng khi cài lại từ đầu.
+
 1. Tạo tài khoản tại https://supabase.com và tạo một project, gói **Free**.
 2. Triển khai cơ sở dữ liệu và Edge Function từ máy có Node.js:
 
@@ -27,7 +29,7 @@ npx supabase functions deploy voice-token voice-moderate
 | `LIVEKIT_URL` | URL `wss://` ở bước 1 |
 | `LIVEKIT_API_KEY` | API key |
 | `LIVEKIT_API_SECRET` | API secret |
-| `ALLOWED_ORIGINS` | `https://bilynguyen.github.io` |
+| `ALLOWED_ORIGINS` | Không bắt buộc. Mặc định là `https://bilynguyen.github.io` |
 
 ## 3. Đăng nhập Google
 

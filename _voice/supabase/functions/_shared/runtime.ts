@@ -1,5 +1,5 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
-import * as livekitSdk from "npm:livekit-server-sdk@2";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import * as livekitSdk from "npm:livekit-server-sdk@2.21.0";
 import { createLiveKit } from "./livekit.ts";
 import { type Backend, createHandler, type Game, type Services } from "./voice.ts";
 
@@ -36,11 +36,14 @@ function backendFor(authorization: string): Backend {
 }
 
 export function serve(run: (services: Services, body: unknown) => Promise<unknown>) {
-  const livekit = createLiveKit(livekitSdk, {
-    url: env("LIVEKIT_URL"),
-    key: env("LIVEKIT_API_KEY"),
-    secret: env("LIVEKIT_API_SECRET"),
-  });
-  const origins = env("ALLOWED_ORIGINS").split(",").map((origin) => origin.trim());
-  Deno.serve(createHandler(origins, (authorization, body) => run({ backend: backendFor(authorization), livekit }, body)));
+  const origins = (Deno.env.get("ALLOWED_ORIGINS") ?? "https://bilynguyen.github.io").split(",").map((origin) => origin.trim());
+  Deno.serve(createHandler(origins, (authorization, body) => {
+    // Đọc khi có yêu cầu, để thiếu secret thì báo lỗi rõ trong nhật ký thay vì hỏng cả hàm.
+    const livekit = createLiveKit(livekitSdk, {
+      url: env("LIVEKIT_URL"),
+      key: env("LIVEKIT_API_KEY"),
+      secret: env("LIVEKIT_API_SECRET"),
+    });
+    return run({ backend: backendFor(authorization), livekit }, body);
+  }));
 }
