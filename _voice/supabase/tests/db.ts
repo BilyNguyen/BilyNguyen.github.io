@@ -8,7 +8,7 @@ const { PGlite } = require("@electric-sql/pglite");
 
 const migrations = fileURLToPath(new URL("../migrations/", import.meta.url));
 
-/** Postgres thật (PGlite) với phần khung auth tối thiểu mà Supabase cung cấp sẵn. */
+/** Postgres thật (PGlite) với phần khung auth và realtime tối thiểu mà Supabase cung cấp sẵn. */
 export async function createDb() {
   const db = new PGlite();
   await db.exec(`
@@ -19,6 +19,16 @@ export async function createDb() {
     create table auth.users (id uuid primary key, raw_user_meta_data jsonb default '{}');
     create function auth.uid() returns uuid language sql stable as
       $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+    create schema realtime;
+    create table realtime.messages (n serial, topic text, extension text, payload jsonb, event text, private boolean);
+    alter table realtime.messages enable row level security;
+    create function realtime.topic() returns text language sql stable as
+      $$ select nullif(current_setting('realtime.topic', true), '') $$;
+    create function realtime.send(payload jsonb, event text, topic text, private boolean default true) returns void language sql as
+      $$ insert into realtime.messages (payload, event, topic, private, extension) values (payload, event, topic, private, 'broadcast') $$;
+    grant usage on schema realtime to anon, authenticated;
+    grant select, insert on realtime.messages to anon, authenticated;
+    grant usage on all sequences in schema realtime to anon, authenticated;
     grant usage on schema auth, public to anon, authenticated, service_role;
     alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
     alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;

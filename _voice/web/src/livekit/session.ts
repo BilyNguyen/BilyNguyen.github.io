@@ -1,5 +1,6 @@
 import { AudioPresets, ConnectionError, ConnectionErrorReason, DisconnectReason, Room, RoomEvent, Track, type RemoteTrack } from "livekit-client";
 import type { VoiceToken } from "../api/client";
+import { micNotice } from "../call/direct";
 
 /** Gói LiveKit miễn phí tính phút theo từng người, nên không để ai treo máy một mình. */
 export const ALONE_LIMIT_MS = 10 * 60_000;
@@ -20,7 +21,7 @@ export interface VoiceState {
   notice: string;
 }
 
-const IDLE: VoiceState = { status: "idle", micOn: false, canSpeak: false, audioBlocked: false, people: {}, notice: "" };
+export const IDLE: VoiceState = { status: "idle", micOn: false, canSpeak: false, audioBlocked: false, people: {}, notice: "" };
 
 const createRoom = () =>
   new Room({
@@ -56,7 +57,7 @@ export class VoiceSession {
   };
   getState = () => this.state;
 
-  async join(getToken: () => Promise<VoiceToken>) {
+  async join(getToken: () => Promise<VoiceToken>, withMic = true) {
     if (this.state.status !== "idle") return;
     const attempt = ++this.attempt;
     const cancelled = () => attempt !== this.attempt;
@@ -75,7 +76,7 @@ export class VoiceSession {
       await room.startAudio().catch(() => {});
       if (cancelled()) return;
       this.refresh();
-      if (this.state.canSpeak) await this.setMic(true);
+      if (withMic && this.state.canSpeak) await this.setMic(true);
     } catch (error) {
       if (cancelled()) return;
       this.reset();
@@ -96,10 +97,7 @@ export class VoiceSession {
     try {
       await this.room.localParticipant.setMicrophoneEnabled(on);
     } catch (error) {
-      notice =
-        (error as Error).name === "NotAllowedError"
-          ? "Bạn chưa cho phép dùng micro. Hãy mở quyền micro cho trang này trong cài đặt trình duyệt."
-          : "Không mở được micro. Hãy kiểm tra xem ứng dụng khác có đang dùng micro không.";
+      notice = micNotice(error);
     }
     this.refresh(undefined, notice);
   }
