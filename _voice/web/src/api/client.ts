@@ -127,17 +127,22 @@ export class Api {
         .on("broadcast", { event: "changed" }, ({ payload }) => payload.room === roomId && onChanged())
         .on("broadcast", { event: "signal" }, ({ payload }) => payload.room === roomId && onSignal(payload.from, payload.to, payload.data));
       const stop = () => void this.db.removeChannel(channel);
+      let limit: ReturnType<typeof setTimeout> | undefined;
       await new Promise<void>((done, fail) => {
+        // Supabase từ chối lần nối đầu sau một thời gian không ai dùng, rồi kênh tự nối lại sau khoảng 1 giây.
+        // Vì vậy chỉ báo lỗi khi quá hạn, không báo ngay ở lần từ chối đầu tiên.
+        limit = setTimeout(() => fail(new ApiError("realtime")), 15_000);
         channel.subscribe((status) => {
           // Mất mạng rồi nối lại thì hỏi lại trạng thái, vì có thể đã lỡ thông báo.
           // Lần nối đầu tiên thì chưa vào cuộc gọi nên CallSession bỏ qua.
           if (status === "SUBSCRIBED") (done(), onChanged());
-          else if (status !== "CLOSED") fail(new ApiError("realtime"));
         });
-      }).catch((error) => {
-        stop();
-        throw error;
-      });
+      })
+        .catch((error) => {
+          stop();
+          throw error;
+        })
+        .finally(() => clearTimeout(limit));
       return stop;
     },
   });
