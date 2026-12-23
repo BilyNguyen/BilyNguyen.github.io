@@ -1,5 +1,6 @@
-import { AudioPresets, DisconnectReason, Room, RoomEvent, Track, type RemoteTrack } from "livekit-client";
+import { AudioPresets, ConnectionError, ConnectionErrorReason, DisconnectReason, Room, RoomEvent, Track, type RemoteTrack } from "livekit-client";
 import type { VoiceToken } from "../api/client";
+import { micNotice } from "../call/direct";
 
 /** Gói LiveKit miễn phí tính phút theo từng người, nên không để ai treo máy một mình. */
 export const ALONE_LIMIT_MS = 10 * 60_000;
@@ -20,7 +21,7 @@ export interface VoiceState {
   notice: string;
 }
 
-const IDLE: VoiceState = { status: "idle", micOn: false, canSpeak: false, audioBlocked: false, people: {}, notice: "" };
+export const IDLE: VoiceState = { status: "idle", micOn: false, canSpeak: false, audioBlocked: false, people: {}, notice: "" };
 
 const createRoom = () =>
   new Room({
@@ -33,6 +34,12 @@ const DISCONNECT_NOTICE: Partial<Record<DisconnectReason, string>> = {
   [DisconnectReason.ROOM_DELETED]: "Phòng đã bị xoá.",
   [DisconnectReason.DUPLICATE_IDENTITY]: "Bạn vừa vào thoại trên thiết bị khác.",
 };
+
+function connectMessage(error: unknown) {
+  return error instanceof ConnectionError && error.reason === ConnectionErrorReason.NotAllowed
+    ? "Máy chủ thoại từ chối kết nối. Đây là lỗi cấu hình, hãy báo người quản trị."
+    : "Không kết nối được tới máy chủ thoại. Hãy kiểm tra mạng rồi thử lại.";
+}
 
 export class VoiceSession {
   state = IDLE;
@@ -50,7 +57,7 @@ export class VoiceSession {
   };
   getState = () => this.state;
 
-  async join(getToken: () => Promise<VoiceToken>) {
+  async join(getToken: () => Promise<VoiceToken>, withMic = true) {
     if (this.state.status !== "idle") return;
     const attempt = ++this.attempt;
     const cancelled = () => attempt !== this.attempt;
@@ -60,12 +67,16 @@ export class VoiceSession {
       if (cancelled()) return;
       const room = (this.room = this.newRoom());
       this.listen(room);
-      await room.connect(url, token);
+      await room.connect(url, token).catch((error) => {
+        throw new Error(connectMessage(error), { cause: error });
+      });
       if (cancelled()) return void (await room.disconnect());
+      this.refresh("connected");
       // Gọi trong lượt chạm của người dùng để trình duyệt cho phát âm thanh.
       await room.startAudio().catch(() => {});
-      this.refresh("connected");
-      if (this.state.canSpeak) await this.setMic(true);
+      if (cancelled()) return;
+      this.refresh();
+      if (withMic && this.state.canSpeak) await this.setMic(true);
     } catch (error) {
       if (cancelled()) return;
       this.reset();
@@ -86,10 +97,7 @@ export class VoiceSession {
     try {
       await this.room.localParticipant.setMicrophoneEnabled(on);
     } catch (error) {
-      notice =
-        (error as Error).name === "NotAllowedError"
-          ? "Bạn chưa cho phép dùng micro. Hãy mở quyền micro cho trang này trong cài đặt trình duyệt."
-          : "Không mở được micro. Hãy kiểm tra xem ứng dụng khác có đang dùng micro không.";
+      notice = micNotice(error);
     }
     this.refresh(undefined, notice);
   }
@@ -122,7 +130,8 @@ export class VoiceSession {
       .on(RoomEvent.Reconnecting, () => this.room === room && this.refresh("reconnecting"))
       .on(RoomEvent.Reconnected, () => this.room === room && this.refresh("connected"))
       .on(RoomEvent.Disconnected, (reason) => {
-        if (this.room !== room) return;
+        // Khi đang kết nối, livekit-client phát sự kiện này ngay trước khi connect() báo lỗi. Để join() báo lỗi thật.
+        if (this.room !== room || this.state.status === "connecting") return;
         const known = reason === undefined ? undefined : DISCONNECT_NOTICE[reason];
         this.attempt++;
         this.reset(known ?? "Mất kết nối thoại. Hãy vào lại.");

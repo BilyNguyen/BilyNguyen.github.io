@@ -21,7 +21,7 @@ h2 { font-size: 18px; margin: 32px 0 8px; }
 p { margin: 8px 0; }
 a { color: var(--accent); }
 code { font-size: 1.05em; letter-spacing: .06em; user-select: all; }
-small, .hint { color: var(--muted); font-size: 14px; }
+small, .hint, .route { color: var(--muted); font-size: 14px; }
 .error { color: var(--danger); }
 
 button, input { font: inherit; color: var(--text); min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); padding: 8px 16px; }

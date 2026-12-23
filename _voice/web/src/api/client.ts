@@ -1,4 +1,5 @@
 import { createClient, FunctionsHttpError, type SupabaseClient } from "@supabase/supabase-js";
+import type { CallApi } from "../call/session";
 import type { AppConfig } from "../config";
 
 export type Game = "pvtk1" | "pvtk2";
@@ -30,6 +31,19 @@ export interface VoiceToken {
   canSpeak: boolean;
 }
 
+/** Một máy khác đang trong cuộc gọi. */
+export interface Peer {
+  userId: string;
+  clientId: string;
+  canSpeak: boolean;
+}
+
+export interface CallView {
+  mode: "direct" | "server";
+  canSpeak: boolean;
+  peers: Peer[];
+}
+
 export type Moderation = { action: "ban" | "mute" | "unmute"; userId: string } | { action: "delete" };
 
 const MESSAGES: Record<string, string> = {
@@ -45,7 +59,7 @@ const MESSAGES: Record<string, string> = {
 };
 
 export class ApiError extends Error {
-  constructor(code: string) {
+  constructor(readonly code: string) {
     super(MESSAGES[code] ?? "Không kết nối được máy chủ. Hãy thử lại.");
   }
 }
@@ -58,6 +72,8 @@ export class Api {
     this.db = createClient(config.supabaseUrl, config.supabaseKey, {
       // Web cũ dùng chung tên miền nên khoá lưu trữ có tiền tố riêng.
       auth: { flowType: "pkce", storageKey: "pvtk-voice-auth" },
+      // Để lời báo rời thoại vẫn gửi đi được khi người dùng đóng trang.
+      global: { fetch: (url, init) => fetch(url, { ...init, keepalive: String(url).endsWith("/rpc/leave_call") }) },
     });
     this.auth = this.db.auth;
   }
@@ -94,6 +110,42 @@ export class Api {
 
   voiceToken = (game: Game, roomId: string) => this.invoke<VoiceToken>("voice-token", { game, roomId });
   moderate = (roomId: string, change: Moderation) => this.invoke<void>("voice-moderate", { roomId, ...change });
+
+  /** Các thao tác của một cuộc gọi, dùng cho CallSession. */
+  call = (game: Game, roomId: string, userId: string): CallApi => ({
+    join: (clientId) => this.rpc<CallView>("join_call", { p_game: game, p_room: roomId, p_client: clientId }),
+    sync: (clientId) => this.rpc<CallView>("sync_call", { p_room: roomId, p_client: clientId }),
+    leave: (clientId) => this.rpc<void>("leave_call", { p_room: roomId, p_client: clientId }),
+    useServer: (clientId, toClient) => this.rpc<void>("use_server", { p_room: roomId, p_client: clientId, p_to_client: toClient }),
+    signal: (clientId, toClient, data) =>
+      this.rpc<void>("send_signal", { p_room: roomId, p_client: clientId, p_to_client: toClient, p_data: data }),
+    token: () => this.voiceToken(game, roomId),
+    listen: async (onChanged, onSignal) => {
+      await this.db.realtime.setAuth();
+      const channel = this.db
+        .channel(`voice:${userId}`, { config: { private: true } })
+        .on("broadcast", { event: "changed" }, ({ payload }) => payload.room === roomId && onChanged())
+        .on("broadcast", { event: "signal" }, ({ payload }) => payload.room === roomId && onSignal(payload.from, payload.to, payload.data));
+      const stop = () => void this.db.removeChannel(channel);
+      let limit: ReturnType<typeof setTimeout> | undefined;
+      await new Promise<void>((done, fail) => {
+        // Supabase từ chối lần nối đầu sau một thời gian không ai dùng, rồi kênh tự nối lại sau khoảng 1 giây.
+        // Vì vậy chỉ báo lỗi khi quá hạn, không báo ngay ở lần từ chối đầu tiên.
+        limit = setTimeout(() => fail(new ApiError("realtime")), 15_000);
+        channel.subscribe((status) => {
+          // Mất mạng rồi nối lại thì hỏi lại trạng thái, vì có thể đã lỡ thông báo.
+          // Lần nối đầu tiên thì chưa vào cuộc gọi nên CallSession bỏ qua.
+          if (status === "SUBSCRIBED") (done(), onChanged());
+        });
+      })
+        .catch((error) => {
+          stop();
+          throw error;
+        })
+        .finally(() => clearTimeout(limit));
+      return stop;
+    },
+  });
 
   private async rpc<T>(name: string, args: Record<string, unknown>) {
     const { data, error } = await this.db.rpc(name, args);

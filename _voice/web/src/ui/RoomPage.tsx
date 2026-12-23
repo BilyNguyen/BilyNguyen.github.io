@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { GAME_NAMES, type Api, type Game, type Member, type Moderation, type Role } from "../api/client";
-import { VoiceSession, type Speaker } from "../livekit/session";
+import { CallSession } from "../call/session";
+import type { Speaker } from "../livekit/session";
 import { go, inviteLink } from "../router";
 import { useAction, useLoad } from "./hooks";
 
 const ROLE_NAMES: Record<Role, string> = { owner: "Chủ phòng", moderator: "Quản lý", member: "Thành viên" };
 
 export function RoomPage({ api, game, roomId, userId }: { api: Api; game: Game; roomId: string; userId: string }) {
-  const [voice] = useState(() => new VoiceSession());
+  const [voice] = useState(() => new CallSession(userId, api.call(game, roomId, userId)));
   const state = useSyncExternalStore(voice.subscribe, voice.getState);
   const { busy, error, run } = useAction();
   const [invited, setInvited] = useState("");
@@ -19,7 +20,11 @@ export function RoomPage({ api, game, roomId, userId }: { api: Api; game: Game; 
   const members = useLoad(roomId, () => api.members(roomId));
   const { reload } = members;
   useEffect(() => void reload(), [presence, reload]);
-  useEffect(() => () => void voice.leave(), [voice]);
+  useEffect(() => {
+    const leave = () => void voice.leave();
+    window.addEventListener("pagehide", leave);
+    return () => (window.removeEventListener("pagehide", leave), leave());
+  }, [voice]);
 
   const room = rooms.data?.find((r) => r.id === roomId);
   const loadError = rooms.error ?? members.error;
@@ -97,6 +102,7 @@ export function RoomPage({ api, game, roomId, userId }: { api: Api; game: Game; 
         <div role="status">
           {state.status === "reconnecting" && <p>Mất mạng, đang kết nối lại…</p>}
           {state.notice && <p>{state.notice}</p>}
+          {connected && <p className="route">{state.route === "direct" ? "Gọi trực tiếp giữa các máy" : "Gọi qua máy chủ LiveKit"}</p>}
           {connected && !state.canSpeak && <p>Bạn chỉ được nghe trong phòng này.</p>}
         </div>
         {error && <p role="alert" className="error">{error}</p>}
@@ -112,7 +118,7 @@ export function RoomPage({ api, game, roomId, userId }: { api: Api; game: Game; 
               <button className="danger" onClick={() => void voice.leave()}>Rời thoại</button>
             </>
           ) : (
-            <button className="primary" disabled={state.status === "connecting"} onClick={() => run(() => voice.join(() => api.voiceToken(game, roomId)))}>
+            <button className="primary" disabled={state.status === "connecting"} onClick={() => run(() => voice.join())}>
               {state.status === "connecting" ? "Đang kết nối…" : "Vào thoại"}
             </button>
           )}

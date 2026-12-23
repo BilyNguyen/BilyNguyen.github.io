@@ -31,3 +31,12 @@ npm run build
 - Token LiveKit chỉ mở một phòng, chỉ phát được mic và có hạn 2 phút để kết nối.
 
 Giới hạn đã biết: người vừa bị cấm có thể dùng lại token cũ bằng ứng dụng tự sửa cho đến khi token hết hạn. LiveKit cũng tự làm mới token cho người đang kết nối.
+
+## Gọi trực tiếp và LiveKit dự phòng
+
+- Phòng tối đa 4 người đang thoại thì các máy nối thẳng với nhau, không tốn phút LiveKit. Cơ sở dữ liệu giữ chế độ của phòng (`calls.mode`), không để từng máy tự chọn.
+- Cả phòng chuyển sang LiveKit khi có người thứ 5, hoặc khi có máy không nối trực tiếp được sau 15 giây. Phòng hết người thoại thì trở lại gọi trực tiếp.
+- Tín hiệu kết nối đi qua hàm `send_signal` rồi tới kênh Realtime riêng `voice:<mã người dùng>`. Người gửi lấy từ phiên đăng nhập nên không giả được.
+- Khi gọi trực tiếp, các thành viên trong phòng có thể biết địa chỉ IP của nhau.
+- Tắt quyền nói khi gọi trực tiếp là do máy người nghe tự chặn tiếng, không phải máy chủ chặn.
+- Chỉ dùng STUN, không có TURN. Mạng nào chặn nối trực tiếp thì dùng LiveKit.
