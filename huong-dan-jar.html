@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hướng dẫn cài game JAR Phong Vân Truyền Kỳ trên iPhone và Android bằng giả lập Chơi Game Tuổi Thơ: tải app, tải file JAR, thêm game, chỉnh 360 x 640 và xử lý lỗi thường gặp.">
+<title>Hướng dẫn cài game JAR trên iPhone và Android</title>
+<link rel="canonical" href="https://bilynguyen.github.io/huong-dan-jar.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#141831">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Hướng dẫn tải game PVTK của NPH CMN">
+<meta property="og:title" content="Hướng dẫn cài game JAR trên iPhone và Android">
+<meta property="og:description" content="Hướng dẫn cài game JAR Phong Vân Truyền Kỳ trên iPhone và Android bằng giả lập Chơi Game Tuổi Thơ: tải app, tải file JAR, thêm game, chỉnh 360 x 640 và xử lý lỗi thường gặp.">
+<meta property="og:url" content="https://bilynguyen.github.io/huong-dan-jar.html">
+<meta property="og:image" content="https://bilynguyen.github.io/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hướng dẫn tải game Phong Vân Truyền Kỳ 1 và 2 của NPH CMN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hướng dẫn cài game JAR trên iPhone và Android">
+<meta name="twitter:description" content="Hướng dẫn cài game JAR Phong Vân Truyền Kỳ trên iPhone và Android bằng giả lập Chơi Game Tuổi Thơ: tải app, tải file JAR, thêm game, chỉnh 360 x 640 và xử lý lỗi thường gặp.">
+<meta name="twitter:image" content="https://bilynguyen.github.io/img/og-image.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Hướng dẫn cài game JAR trên iPhone và Android", "description": "Hướng dẫn cài game JAR Phong Vân Truyền Kỳ trên iPhone và Android bằng giả lập Chơi Game Tuổi Thơ: tải app, tải file JAR, thêm game, chỉnh 360 x 640 và xử lý lỗi thường gặp.", "inLanguage": "vi", "url": "https://bilynguyen.github.io/huong-dan-jar.html"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://bilynguyen.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Hướng dẫn cài game JAR trên iPhone và Android", "item": "https://bilynguyen.github.io/huong-dan-jar.html"}]}]</script>
+<link rel="stylesheet" href="style.css?v=202612291310">
+<style>
+  .doc{max-width:860px}
+  .doc h2{margin-top:10px;scroll-margin-top:70px}
+  .doc h3{margin:22px 0 8px;font-size:18px}
+  .doc p,.doc li{color:#d6daf5}
+  .lead{font-size:17px}
+  .toc{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+  .toc a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--text);font-weight:700}
+  .toc a span{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+  .steps2{list-style:none;padding:0;margin:0;counter-reset:s}
+  .steps2>li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 64px;margin-bottom:12px;counter-increment:s}
+  .steps2>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#0d1020;font-weight:800;display:grid;place-items:center}
+  .steps2 h4{margin:4px 0 6px;font-size:17px;color:var(--text)}
+  .steps2 p{margin:0 0 6px}
+  .steps2 ul{margin:6px 0 0;padding-left:20px}
+  .apps{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .apps a{display:inline-flex;align-items:center;gap:8px;background:#0a0d1a;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+  .apps a:hover{border-color:var(--acc)}
+  .spec{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+  .spec th,.spec td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+  .spec th{background:var(--card);width:40%}
+  .spec td b{color:var(--acc)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:14px 0}
+  .box.tip{border-color:#2f6b4a;background:#13261d}
+  .box.warn{border-color:#8a6a2a;background:#2a2414}
+  .cta{display:inline-block;background:var(--acc);color:#0d1020;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:12px;margin-top:6px}
+  code{background:#0a0d1a;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="./"><span class="logo-dot"></span><span id="siteName">Phong Vân Truyền Kỳ CMN</span></a>
+    <nav><a href="./#games">Game</a><a href="./#tools">Công cụ</a><a href="./#guides">Video</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <section>
+    <h1>Hướng dẫn cài game JAR trên iPhone và Android</h1>
+    <p class="lead">File <b>.jar</b> là game Java dành cho điện thoại đời cũ. Để chơi trên điện thoại hiện nay, bạn chỉ cần cài một <b>app giả lập</b> miễn phí, tải file game về và mở bằng app đó. Toàn bộ chỉ mất khoảng 3 phút.</p>
+
+    <div class="feat-vids">
+      <figure class="feat-vid">
+        <figcaption>🍎 Video hướng dẫn cài game trên iOS (iPhone)</figcaption>
+        <video controls playsinline preload="none" poster="img/cai-game-jar-ios.jpg" src="videos/cai-game-jar-ios.mp4" title="Hướng dẫn cài game trên iOS"></video>
+      </figure>
+      <figure class="feat-vid">
+        <figcaption>🤖 Video hướng dẫn cài game trên Android</figcaption>
+        <video controls playsinline preload="none" poster="img/cai-game-jar-android.jpg" src="videos/cai-game-jar-android.mp4" title="Hướng dẫn cài game trên Android"></video>
+      </figure>
+    </div>
+    <p class="muted">Nhớ tải bản JAR <b>Speed + bỏ qua quái nhanh</b>, chạy 5 acc trong 1 app, treo được game. Trong Cài Đặt Game: <b>tắt “Hiện Bàn Phím”</b> và chỉnh <b>kích thước 360 x 640</b>.</p>
+
+    <div class="toc">
+      <a href="#iphone">🍎 iPhone / iPad<span>Chơi Game Tuổi Thơ</span></a>
+      <a href="#android">🤖 Android<span>Chơi Game Tuổi Thơ</span></a>
+      <a href="#thong-so">⚙️ Thông số khuyên dùng<span>360 x 640 · dọc · tắt bàn phím ảo</span></a>
+      <a href="#loi">🛠️ Xử lý lỗi thường gặp</a>
+    </div>
+
+    <h3 id="thong-so" style="scroll-margin-top:70px">Thông số khuyên dùng (cả iPhone và Android)</h3>
+    <table class="spec">
+      <tr><th>Độ phân giải</th><td><b>360 x 640</b></td></tr>
+      <tr><th>Hướng màn hình</th><td><b>Dọc</b></td></tr>
+      <tr><th>Bàn phím ảo</th><td><b>Tắt</b> (màn hình game rộng và rõ hơn)</td></tr>
+    </table>
+  </section>
+
+  <!-- ================= IPHONE ================= -->
+  <section>
+    <h2 id="iphone">🍎 Cài trên iPhone / iPad</h2>
+    <ol class="steps2">
+      <li>
+        <h4>Tải app giả lập từ App Store</h4>
+        <p>Mở <b>App Store</b>, tìm <b>Chơi Game Tuổi Thơ</b>. Đúng app có biểu tượng <b>tay cầm màu xanh lá</b>, mô tả <b>“Giả lập Game Java J2ME”</b>. Bấm <b>Nhận</b> để tải.</p>
+        <div class="apps">
+          <a href="https://apps.apple.com/vn/app/id6834292145" target="_blank" rel="noopener">🎮 Chơi Game Tuổi Thơ – App Store</a>
+        </div>
+        <figure class="appshot"><img src="img/app-tuoi-tho-iphone.webp" alt="App Chơi Game Tuổi Thơ trên App Store (iPhone)" loading="lazy"><figcaption>App Chơi Game Tuổi Thơ trên App Store (iPhone)</figcaption></figure>
+      </li>
+      <li>
+        <h4>Tải file JAR từ trang web</h4>
+        <p>Mở <b>Safari</b>, vào <a href="./#games">danh sách game</a>, bấm <b>Tải JAR</b> › chọn <b>Tải về</b>.</p>
+        <p>File được lưu trong app <b>Tệp › Trên iPhone › Tải về</b>.</p>
+      </li>
+      <li>
+        <h4>Mở app giả lập và thêm game</h4>
+        <p>Mở <b>Chơi Game Tuổi Thơ</b> › bấm <b>Tải Game</b> / <b>Nhập File Jar</b> › vào <b>Tệp › Tải về</b> › chọn file <code>.jar</code> vừa tải.</p>
+        <p>Cách khác: mở app <b>Tệp</b>, giữ vào file <code>.jar</code> › <b>Chia sẻ</b> › chọn Chơi Game Tuổi Thơ.</p>
+      </li>
+      <li>
+        <h4>Chỉnh thông số hình ảnh</h4>
+        <p>Vào cài đặt của game trong app: chọn kích thước <b>360 x 640</b>, <b>màn hình dọc</b> và <b>tắt bàn phím ảo</b>.</p>
+      </li>
+      <li>
+        <h4>Vào game và chơi</h4>
+        <p>Bấm vào game để chạy và chơi bằng cách chạm trực tiếp vào màn hình.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= ANDROID ================= -->
+  <section>
+    <h2 id="android">🤖 Cài trên Android</h2>
+    <ol class="steps2">
+      <li>
+        <h4>Tải app Chơi Game Tuổi Thơ từ CH Play</h4>
+        <p>Mở <b>CH Play</b>, tìm <b>Chơi Game Tuổi Thơ</b>. Đúng app có biểu tượng <b>tay cầm màu xanh lá</b>, nhà phát triển <b>T &amp; D Games</b>. Bấm <b>Cài đặt</b>.</p>
+        <div class="apps">
+          <a href="https://play.google.com/store/apps/details?id=com.tuoitho.choigame" target="_blank" rel="noopener">▶ Chơi Game Tuổi Thơ – CH Play</a>
+        </div>
+        <figure class="appshot"><img src="img/app-tuoi-tho-android.webp" alt="App Chơi Game Tuổi Thơ trên CH Play (Android)" loading="lazy"><figcaption>App Chơi Game Tuổi Thơ trên CH Play (Android)</figcaption></figure>
+      </li>
+      <li>
+        <h4>Tải file JAR từ trang web</h4>
+        <p>Mở <b>Chrome</b>, vào <a href="./#games">danh sách game</a>, bấm <b>Tải JAR</b>. File được lưu trong thư mục <b>Download</b>.</p>
+      </li>
+      <li>
+        <h4>Mở app giả lập và thêm game</h4>
+        <p>Mở <b>Chơi Game Tuổi Thơ</b> › bấm <b>Tải Game</b> / <b>Nhập File Jar</b> › vào thư mục <b>Download</b> › chọn file <code>.jar</code>. Chờ vài giây để app cài game.</p>
+      </li>
+      <li>
+        <h4>Chỉnh thông số hình ảnh</h4>
+        <p>Giữ vào tên game › <b>Cài đặt</b> (Settings): chọn kích thước <b>360 x 640</b>, <b>màn hình dọc</b> và <b>tắt bàn phím ảo</b>.</p>
+      </li>
+      <li>
+        <h4>Vào game và chơi</h4>
+        <p>Bấm vào game để chạy. Chúc bạn chơi vui!</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= LỖI ================= -->
+  <section>
+    <h2 id="loi">🛠️ Xử lý lỗi thường gặp</h2>
+    <details><summary>Bấm Tải JAR nhưng trình duyệt mở ra chữ lạ / không tải về?</summary><p>Giữ ngón tay vào nút <b>Tải JAR</b> › chọn <b>Tải xuống tệp được liên kết</b> (iPhone) hoặc <b>Tải đường liên kết xuống</b> (Android).</p></details>
+    <details><summary>Không tìm thấy file trong app giả lập?</summary><p>iPhone: file nằm ở <b>Tệp › Trên iPhone › Tải về</b>. Android: thư mục <b>Download</b>. Nếu vẫn không thấy, tải lại file và chờ tải xong hẳn (22 MB).</p></details>
+    <details><summary>Hình bị méo, chữ quá nhỏ hoặc bị cắt?</summary><p>Vào cài đặt game, đặt lại <b>360 x 640</b> và <b>màn hình dọc</b>, rồi mở lại game.</p></details>
+    <details><summary>Game báo lỗi kết nối / không vào được?</summary><p>Kiểm tra mạng Wi-Fi/4G. Trên Android, cho phép app giả lập dùng <b>Internet</b> nếu được hỏi.</p></details>
+    <details><summary>Không thấy Chơi Game Tuổi Thơ trên App Store?</summary><p>App giả lập Java đôi khi bị gỡ khỏi App Store. Hãy tìm lại đúng tên <b>Chơi Game Tuổi Thơ</b> trên App Store / CH Play, hoặc liên hệ quản trị trang để được hướng dẫn app thay thế.</p></details>
+
+    <div class="box tip">Cần bản <b>APK</b> (Android) hoặc <b>IPA</b> (iPhone) chơi không cần giả lập? Xem <a href="./#games">danh sách game</a> và <a href="huong-dan-ios.html">hướng dẫn cài IPA</a>.</div>
+    <a class="cta" href="./#games">⬇ Về trang tải game</a>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+    <p style="font-weight:700">Cần hỗ trợ? Liên hệ kênh chính thức:</p>
+    <div class="social">
+      <a class="soc zalo" href="https://zalo.me/g/eivfgq100" target="_blank" rel="noopener"><b>Z</b>Nhóm Zalo chính thức</a>
+      <a class="soc tiktok" href="https://tiktok.me/group/ZSsHSPT8P/" target="_blank" rel="noopener"><b>♪</b>TikTok chính thức</a>
+    </div>
+    <p class="flinks"><a href="https://pvtk.cmn.vn" target="_blank" rel="noopener">Trang chủ game</a> · <a href="https://id.cmn.vn" target="_blank" rel="noopener">Tạo tài khoản</a> · <a href="https://nap.cmn.vn" target="_blank" rel="noopener">Nạp game</a></p>
+    <p><a href="./">← Về trang chính</a></p></div></footer>
+<script src="games.js"></script>
+<script>document.getElementById("siteName").textContent = SITE.name;</script>
+</body>
+</html>
